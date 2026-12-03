@@ -29,9 +29,11 @@
   <style>    [data-view][hidden]{display:none!important}
     [data-view] [tabindex="-1"]:focus{outline:none}
 </style>
+  <script src="js/route.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/navsheet.js" defer></script>
   <script src="js/palette.js" defer></script>
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 
 <body class="home-body">
@@ -56,6 +58,8 @@
     <main class="workspace" id="view-format" data-view="format" hidden></main>
     <main class="workspace" id="view-lorem" data-view="lorem" hidden></main>
     <main class="workspace" id="view-count" data-view="count" hidden></main>
+    <main class="workspace" id="view-signature" data-view="signature" hidden></main>
+    <main class="workspace" id="view-legal" data-view="legal" hidden></main>
   </div>
   <script src="js/common.js"></script>
   <script src="js/utils/qrcore.js"></script>
@@ -72,7 +76,14 @@
   <script src="js/utils/format.js"></script>
   <script src="js/utils/lorem.js"></script>
   <script src="js/utils/count.js"></script>
+  <script src="js/utils/signature.js"></script>
+  <script src="js/utils/legal.js"></script>
   <script src="js/utils/nav.js"></script>
+  <script src="js/i18n-en.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/drop.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 
 </html>

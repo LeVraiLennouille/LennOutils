@@ -32,9 +32,11 @@
   <style>    [data-view][hidden]{display:none!important}
     [data-view] [tabindex="-1"]:focus{outline:none}
 </style>
+  <script src="js/route.js"></script>
   <script src="js/theme.js"></script>
 <script src="js/navsheet.js" defer></script>
 <script src="js/palette.js" defer></script>
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 
 <body class="home-body">
@@ -881,7 +883,7 @@
               </div>
               <div class="field" id="wm-color-field">
                 <label>Couleur</label>
-                <div class="color-row"><input type="color" id="wm-color-input" value="#ffffff"><span class="hint mono"
+                <div class="color-row"><input type="color" id="wm-color-input" value="#ffffff" aria-label="Couleur du filigrane"><span class="hint mono"
                     id="wm-color-hex">#FFFFFF</span></div>
               </div>
               <div class="field">
@@ -1154,7 +1156,7 @@
   </main>
   </div>
   <script src="js/common.js"></script>
-  <script src="js/img/batch.js"></script>
+  <script src="js/batch.js"></script>
   <script src="js/img/compresser.js"></script>
   <script src="js/img/redimensionner.js"></script>
   <script src="js/img/convertir.js"></script>
@@ -1187,7 +1189,7 @@
     Object.keys(views).forEach(function (n) { views[n].hidden = (n !== k); });
     document.body.classList.toggle('home-body', k === HOME);
     links.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + k) a.setAttribute('aria-current', 'page');
+      if (a.hash === '#' + k) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     document.title = TITLES[k] || TITLES[HOME];
@@ -1204,6 +1206,11 @@
 })();
 </script>
 
+  <script src="js/i18n-en.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/drop.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 
 </html>

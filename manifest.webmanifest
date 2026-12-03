@@ -1,0 +1,15 @@
+{
+  "name": "LennOutils",
+  "short_name": "LennOutils",
+  "description": "Outils gratuits pour les images, les couleurs, les PDF, le web et le code, directement dans le navigateur.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E8E0D6",
+  "theme_color": "#FF6B2D",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

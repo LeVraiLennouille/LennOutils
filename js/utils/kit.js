@@ -131,6 +131,8 @@
     banc: '<path d="M4 7V5h16v2M12 5v14M9 19h6M4 12h4M16 12h4"/>',
     redir: '<path d="M4 8h10M11 4l4 4-4 4M20 16H10M13 12l-4 4 4 4"/>',
     mdp: '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/>',
+    signature: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6M7 16h4"/>',
+    legal: '<path d="M12 3v18M6 21h12M5 7h14M5 7l-2 6a3 3 0 0 0 4 0zM19 7l-2 6a3 3 0 0 0 4 0z"/>',
     svg: '<path d="M5 19c6 0 4-14 14-14"/><circle cx="5" cy="19" r="1.5"/><circle cx="19" cy="5" r="1.5"/>',
     images: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
     couleurs: '<circle cx="12" cy="12" r="9"/><path d="M12 12V3M12 12l7.8 4.5M12 12l-7.8 4.5"/>',
@@ -144,7 +146,9 @@
     ['diff', 'Comparateur', 'Comparer <em>deux versions</em>', 'Collez deux versions d’un fichier HTML, CSS, JS, JSON ou de n’importe quel texte : les lignes et les mots modifiés sont surlignés.', 'Différences ligne par ligne et mot par mot, côte à côte ou unifiées, avec export en patch.'],
     ['format', 'Formateur', 'Formater <em>ou minifier du code</em>', 'JSON, CSS et JavaScript : une mise en forme lisible ou une version compacte, avec les erreurs de syntaxe localisées.', 'Indentation propre ou version compacte de vos JSON, CSS et JS, avec le gain de poids.'],
     ['lorem', 'Texte factice', 'Générer <em>du texte factice</em>', 'Cinq paragraphes avec leurs titres, prêts à copier pour vos maquettes : le classique « Lorem ipsum », une recette de gâteau au chocolat ou un récit de pirates.', 'Lorem ipsum classique, recette de gâteau au chocolat ou récit de pirates, en cinq paragraphes titrés.'],
-    ['count', 'Compteur de texte', 'Compter <em>et mesurer la lisibilité</em>', 'Mots, caractères, phrases, temps de lecture et score de lisibilité adapté au français, avec les limites courantes (titre SEO, meta description, SMS, X).', 'Mots, caractères, temps de lecture et score de lisibilité en français, avec les limites SEO et réseaux.']
+    ['count', 'Compteur de texte', 'Compter <em>et mesurer la lisibilité</em>', 'Mots, caractères, phrases, temps de lecture et score de lisibilité adapté au français, avec les limites courantes (titre SEO, meta description, SMS, X).', 'Mots, caractères, temps de lecture et score de lisibilité en français, avec les limites SEO et réseaux.'],
+    ['signature', 'Signature d’e‑mail', 'Créer <em>une signature d’e‑mail</em>', 'Renseignez vos coordonnées, choisissez la mise en page et la couleur : le HTML en tableaux et styles en ligne s’affiche correctement dans Gmail, Outlook et Apple Mail.', 'Signature HTML compatible Gmail, Outlook et Apple Mail, à copier ou à télécharger.'],
+    ['legal', 'Mentions légales', 'Générer <em>mentions légales et confidentialité</em>', 'Mentions légales et politique de confidentialité rédigées d’après vos informations, à relire et à faire valider avant publication.', 'Mentions légales et politique de confidentialité en français, à faire valider.']
   ];
 
   const mk = (k, body) => {

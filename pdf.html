@@ -47,9 +47,11 @@
     .Pad{width:100%;height:150px;border:1px dashed var(--DarkBorders);border-radius:var(--R3);background:var(--Card);touch-action:none;cursor:crosshair}
     @media(max-width:980px){.panel-body.solo{grid-template-columns:minmax(0,1fr)}}
 </style>
+  <script src="js/route.js"></script>
   <script src="js/theme.js"></script>
 <script src="js/navsheet.js" defer></script>
 <script src="js/palette.js" defer></script>
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 
 <body class="home-body">
@@ -145,7 +147,7 @@
     if (k === shown) return; shown = k;
     Object.keys(views).forEach(function (n) { views[n].hidden = (n !== k); });
     document.body.classList.toggle('home-body', k === HOME);
-    links.forEach(function (a) { if (a.getAttribute('href') === '#' + k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    links.forEach(function (a) { if (a.hash === '#' + k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = TITLES[k] || TITLES[HOME];
     document.dispatchEvent(new CustomEvent('lennview', { detail: views[k] }));
     if (moved) { window.scrollTo(0, 0); var h = views[k].querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
@@ -154,5 +156,10 @@
   show(wanted(), false);
 })();
 </script>
+  <script src="js/i18n-en.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/drop.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

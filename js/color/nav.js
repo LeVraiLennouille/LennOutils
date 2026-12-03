@@ -13,7 +13,7 @@
   function show(k, moved) {
     if (k === shown) return; shown = k;
     Object.keys(views).forEach(n => { views[n].hidden = n !== k; }); document.body.classList.toggle('home-body', k === HOME);
-    links.forEach(a => a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    links.forEach(a => a.hash === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     document.title = TITLES[k]; if (window.Batch && Batch.activate) Batch.activate(k);
     if (moved) { window.scrollTo(0, 0); const h = views[k].querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
