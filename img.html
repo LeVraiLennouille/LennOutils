@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Atelier — outils image</title>
+  <title>Laboratoire — outils image</title>
   <meta name="description" content="Compression, redimensionnement, conversion, recadrage, amélioration, détourage et filigrane, entièrement dans le navigateur.">
   <link rel="canonical" href="https://outils.lennouille.fr/img.html">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -12,23 +12,25 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lennouille">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Atelier — outils image">
+  <meta property="og:title" content="Laboratoire — outils image">
   <meta property="og:description" content="Compression, redimensionnement, conversion, recadrage, amélioration, détourage et filigrane, entièrement dans le navigateur.">
   <meta property="og:url" content="https://outils.lennouille.fr/img.html">
   <meta property="og:image" content="https://outils.lennouille.fr/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Atelier — outils image">
+  <meta property="og:image:alt" content="Laboratoire — outils image">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@400;600&family=Bebas+Neue&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="fonts/Syne.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LennOutils","url":"https://outils.lennouille.fr/img.html","description":"Compression, redimensionnement, conversion, recadrage, amélioration, détourage et filigrane, entièrement dans le navigateur.","inLanguage":"fr","applicationCategory":"MultimediaApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lenny Gadroy","url":"https://lennouille.fr/"},"publisher":{"@type":"Organization","name":"Lennouille","url":"https://lennouille.fr/"},"image":"https://outils.lennouille.fr/assets/og.png","alternateName":"Atelier"}</script>
+  <link rel="preload" href="fonts/Montserrat.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LennLabo","url":"https://outils.lennouille.fr/img.html","description":"Compression, redimensionnement, conversion, recadrage, amélioration, détourage et filigrane, entièrement dans le navigateur.","inLanguage":"fr","applicationCategory":"MultimediaApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lenny Gadroy","url":"https://lennouille.fr/"},"publisher":{"@type":"Organization","name":"Lennouille","url":"https://lennouille.fr/"},"image":"https://outils.lennouille.fr/assets/og.png","alternateName":"Laboratoire"}</script>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#FF6B2D">
+  <meta name="theme-color" content="#0A4AB5">
   <link href="style.css" rel="stylesheet">
+  <link href="lennouille.css" rel="stylesheet">
   <style>    [data-view][hidden]{display:none!important}
     [data-view] [tabindex="-1"]:focus{outline:none}
 </style>
@@ -43,7 +45,7 @@
   <div class="app">
 
     <nav class="rail" aria-label="Outils">
-      <a class="rail-brand" href="#accueil" aria-label="Atelier — retour à l'accueil"><img class="mark" src="assets/icon.svg" alt="" width="44" height="44"><span class="LogoTx">Atelier</span></a>
+      <a class="rail-brand" href="#accueil" aria-label="Laboratoire — retour à l'accueil"><img class="mark" src="assets/mark.svg" alt="" width="44" height="44"><img class="lockup lk-l" src="assets/laboratoire.svg" alt="" width="176" height="33"><img class="lockup lk-d" src="assets/laboratoire-white.svg" alt="" width="176" height="33"><span class="LogoTx">Laboratoire</span></a>
       <ul class="rail-nav" id="rail-nav">
         <li><a class="rail-btn" title="Accueil" href="#accueil">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
@@ -125,7 +127,7 @@
 
   <main class="home" id="view-accueil" data-view="accueil">
     <header class="PageHead home-head">
-      <img class="home-mark" src="assets/icon.svg" alt="Atelier" width="60" height="60">
+      <img class="home-mark" src="assets/icon.svg" alt="Laboratoire" width="60" height="60">
       <p class="Eyebrow">Accueil</p>
       <h1 class="MainTitle">Dix outils pour <em>retravailler vos images.</em></h1>
       <p class="MainDesc">Compresser, redimensionner, convertir, recadrer, agrandir, détourer ou filigraner : tout se passe dans votre navigateur, sans envoi de fichier.</p>
@@ -1170,7 +1172,7 @@
   <script>(function () {
   'use strict';
   var HOME = 'accueil';
-  var TITLES = {"accueil": "Atelier — outils image", "compresser": "Compresser une image — Atelier", "redimensionner": "Redimensionner une image — Atelier", "convertir": "Convertir une image — Atelier", "recadrer": "Recadrer et pivoter — Atelier", "ameliorer": "Améliorer et agrandir — Atelier", "detourer": "Supprimer l'arrière-plan — Atelier", "filigrane": "Ajouter un filigrane — Atelier", "favicon": "Générer un favicon — Atelier", "exif": "Supprimer les métadonnées EXIF — Atelier", "partage": "Créer une image de partage — Atelier"};
+  var TITLES = {"accueil": "Laboratoire — outils image", "compresser": "Compresser une image — Laboratoire", "redimensionner": "Redimensionner une image — Laboratoire", "convertir": "Convertir une image — Laboratoire", "recadrer": "Recadrer et pivoter — Laboratoire", "ameliorer": "Améliorer et agrandir — Laboratoire", "detourer": "Supprimer l'arrière-plan — Laboratoire", "filigrane": "Ajouter un filigrane — Laboratoire", "favicon": "Générer un favicon — Laboratoire", "exif": "Supprimer les métadonnées EXIF — Laboratoire", "partage": "Créer une image de partage — Laboratoire"};
   var views = {};
   document.querySelectorAll('[data-view]').forEach(function (m) { views[m.dataset.view] = m; });
   var links = [].slice.call(document.querySelectorAll('.rail .rail-btn'));

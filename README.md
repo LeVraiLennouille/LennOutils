@@ -1,4 +1,4 @@
-# LennOutils
+# LennLabo
 
 Outils gratuits (images, couleurs, PDF, web, dev), 100 % côté navigateur.
 

@@ -1,5 +1,5 @@
 window.I18N_EN = {
-  'Accueil': 'Home', 'Atelier': 'Workshop', 'Images': 'Images', 'Couleurs': 'Colors', 'PDF': 'PDF', 'Utilitaires': 'Utilities', 'Web': 'Web', 'Web et design': 'Web and design', 'Dev': 'Dev',
+  'Accueil': 'Home', 'Laboratoire': 'Laboratory', 'Images': 'Images', 'Couleurs': 'Colors', 'PDF': 'PDF', 'Utilitaires': 'Utilities', 'Web': 'Web', 'Web et design': 'Web and design', 'Dev': 'Dev',
   'Outils image': 'Image tools', 'Outils couleur': 'Color tools', 'Outils PDF': 'PDF tools',
   'Mode sombre': 'Dark mode', 'Mode clair': 'Light mode', 'Aller à…': 'Go to…', 'Ouvrir l\'outil': 'Open tool', 'Ouvrir l’outil': 'Open tool',
   'Aller au contenu': 'Skip to content', 'Lennouille — UI/UX Design': 'Lennouille — UI/UX Design', 'Auditeur': 'Auditor', 'Simulateur': 'Simulator',

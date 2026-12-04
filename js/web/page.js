@@ -11,7 +11,7 @@ Kit.TL.push(
 Kit.PAGE = {
   group: 'Web et design',
   here: 'web.html',
-  title: 'Atelier — web et design',
+  title: 'Laboratoire — web et design',
   homeTitle: 'Sept outils pour <em>le web et le design.</em>',
   homeDesc: 'Construire une échelle typographique, convertir des pixels en rem et générer des clamp() fluides, composer des grilles CSS et des flexbox, prévisualiser vos pages dans Google et les réseaux sociaux, alléger vos fichiers SVG, tester la lisibilité de votre texte : tout se passe dans votre navigateur, sans envoi de fichier.'
 };

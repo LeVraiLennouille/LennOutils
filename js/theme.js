@@ -3,7 +3,7 @@
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var current = function () { return saved || (mq && mq.matches ? 'dark' : 'light'); };
+  var current = function () { return saved || 'dark'; };
 
   function apply() {
     root.setAttribute('data-theme', current());
@@ -15,7 +15,7 @@
     btn.title = label;
   }
   apply();
-  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!saved) apply(); });
+  
 
   document.addEventListener('DOMContentLoaded', function () {
     var rail = document.querySelector('.rail');

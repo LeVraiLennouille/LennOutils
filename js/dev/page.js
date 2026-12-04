@@ -9,7 +9,7 @@ Kit.TL.push(
 Kit.PAGE = {
   group: 'Dev',
   here: 'dev.html',
-  title: 'Atelier — dev',
+  title: 'Laboratoire — dev',
   homeTitle: 'Cinq outils pour <em>les données et le code.</em>',
   homeDesc: 'Convertir des tableaux CSV en JSON ou en HTML, tester des expressions régulières avec surlignage, encoder et décoder en Base64, URL, entités HTML, lire un JWT, calculer des empreintes SHA, générer des redirections 301, des mots de passe et des identifiants : tout se passe dans votre navigateur, sans envoi de données.'
 };

@@ -7,7 +7,7 @@
 <svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="120.00000mm" height="80.00000mm" viewBox="0 0 120 80" version="1.1" id="svg8" inkscape:version="0.92.4" sodipodi:docname="exemple.svg">
   <title id="title1">Logo exemple</title>
   <defs id="defs2">
-    <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B2D" /><stop offset="1.000000" stop-color="rgb(217, 83, 26)" /></linearGradient>
+    <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A4AB5" /><stop offset="1.000000" stop-color="rgb(217, 83, 26)" /></linearGradient>
   </defs>
   <sodipodi:namedview id="base" pagecolor="#ffffff" inkscape:zoom="1.0" />
   <metadata id="metadata5"><rdf:RDF><cc:Work rdf:about=""><dc:format>image/svg+xml</dc:format></cc:Work></rdf:RDF></metadata>

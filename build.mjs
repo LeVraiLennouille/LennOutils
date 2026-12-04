@@ -42,7 +42,7 @@ function toolsOf([file, , dir]) {
     const t = TL && TL.find(x => x[0] === id);
     const desc = t ? strip(t[3]) : strip((html.match(new RegExp('id="view-' + id + '"[\\s\\S]*?<p class="MainDesc">([\\s\\S]*?)</p>')) || [])[1] || '');
     const name = t ? t[1] : rail[id] || id;
-    const title = T[id] || name + ' — Atelier';
+    const title = T[id] || name + ' — Laboratoire';
     return { id, name, title, desc: desc || `${name} : outil gratuit, dans votre navigateur.` };
   });
 }
@@ -91,7 +91,7 @@ function variant(page, tool, html) {
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(title)}"`)
       .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`)
       .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${esc(title)}"`)
-      .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const o = JSON.parse(j); o.url = url; o.name = 'LennOutils — ' + tool.name; o.description = desc; return a + JSON.stringify(o) + c; } catch (e) { return m; } });
+      .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const o = JSON.parse(j); o.url = url; o.name = 'LennLabo — ' + tool.name; o.description = desc; return a + JSON.stringify(o) + c; } catch (e) { return m; } });
   }
   const boot = `<meta name="clean-urls" content="1">\n  <script>window.__PAGE=${JSON.stringify(page.file)};window.__HOME=${JSON.stringify('/' + page.file)};${tool ? `window.__TOOL=${JSON.stringify(tool.id)};` : ''}window.__ROUTES=${JSON.stringify(R)};</script>\n  `;
   h = h.replace('<script src="js/route.js', boot + '<script src="js/route.js');
