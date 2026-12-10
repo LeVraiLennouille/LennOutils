@@ -1,26 +1,8 @@
-/* ===========================================================================
-   LENNOUILLE — style.css
-   PARTIE 1 : BASE COMMUNE  → identique, octet pour octet, dans toutes les apps
-              (Audits, Simulateur, Laboratoire, Comptabilité).
-              Tokens, polices, fond dégradé + cercles, composants communs.
-   PARTIE 2 : RÈGLES DE L'APP → tout ce qui ne vit que dans cette app.
-   Pour changer la DA partout : modifier la partie 1 et la recopier telle quelle.
-   =========================================================================== */
 
-/* >>>>>>>>>> PARTIE 1 — BASE COMMUNE (début) >>>>>>>>>> */
-/* =====================================================================
-   ACCENT — propre à LennSimu (seul bloc à changer d'une app à l'autre)
-   ===================================================================== */
 :root{--Primary:#0A4AB5;--PrimaryRGB:10,74,181;--DarkPrimary:#002599;--LinkLight:#0A4AB5;--LinkDark:#7DB4F5;--SoftDarkA:.22;--FaintDarkA:.12}
 :root{--PriceGrad:linear-gradient(135deg,var(--Primary),var(--DarkPrimary))}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--PriceGrad:linear-gradient(180deg,#fff,#A9CDF6)}}
 :root[data-theme="dark"]{--PriceGrad:linear-gradient(180deg,#fff,#A9CDF6)}
-/* =====================================================================
-   LENN DESIGN SYSTEM v1 — socle commun
-   Bloc IDENTIQUE dans LennAudits, LennOutils et LennSimu.
-   Ne pas modifier d'un seul côté : copier le bloc entier dans les 3 dépôts.
-   Seules les variables d'accent (en tête de fichier) changent d'une app à l'autre.
-   ===================================================================== */
 @font-face{font-family:"Syne";src:url("fonts/Syne.ttf") format("truetype");font-weight:400 800;font-style:normal;font-display:swap}
 :root{
   --Charcoal:#0A1A4D;--Danger:#B42318;--Success:#1A7F4B;
@@ -37,7 +19,6 @@
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--Bg:#050E2B;--Card:#0B1A47;--Nav:#08163D;--Tx:#EAF1FD;--Mu:#B7C7E8;--MinMuted:#8DA0CC;--Borders:#1B3170;--DarkBorders:#2A4590;--DangerTx:#FF9A8F;--OkTx:#5FD6A0;--WarnTx:#FBBF24;--WarnBg:rgba(251,191,36,.14);--Link:var(--LinkDark);--Soft:rgba(var(--PrimaryRGB),var(--SoftDarkA));--Faint:rgba(var(--PrimaryRGB),var(--FaintDarkA));--Shadow:none;color-scheme:dark}}
 :root[data-theme="dark"]{--Bg:#050E2B;--Card:#0B1A47;--Nav:#08163D;--Tx:#EAF1FD;--Mu:#B7C7E8;--MinMuted:#8DA0CC;--Borders:#1B3170;--DarkBorders:#2A4590;--DangerTx:#FF9A8F;--OkTx:#5FD6A0;--WarnTx:#FBBF24;--WarnBg:rgba(251,191,36,.14);--Link:var(--LinkDark);--Soft:rgba(var(--PrimaryRGB),var(--SoftDarkA));--Faint:rgba(var(--PrimaryRGB),var(--FaintDarkA));--Shadow:none;color-scheme:dark}
-/* ---------- Base ---------- */
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--Bg);color:var(--Tx);font:var(--font-size-body-md)/1.55 var(--font);-webkit-font-smoothing:antialiased}
@@ -48,11 +29,9 @@ input,select,textarea{font:inherit;color:var(--Tx)}
 input:is([type=checkbox],[type=radio],[type=range],[type=color],[type=file]):focus-visible{outline:2px solid var(--Ring);outline-offset:2px}
 input:is([type=checkbox],[type=radio]){accent-color:var(--Primary)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
-/* ---------- Barre de progression ---------- */
 .ReadingProgress,.StepProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(to right,var(--DarkPrimary),var(--Primary));z-index:var(--z-dropdown);pointer-events:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.ReadingProgress,.StepProgress){background:linear-gradient(to right,var(--Primary),var(--Link))}}
 :root[data-theme="dark"] :is(.ReadingProgress,.StepProgress){background:linear-gradient(to right,var(--Primary),var(--Link))}
-/* ---------- Structure : barre latérale + contenu ---------- */
 .app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;height:100dvh;align-self:start;z-index:var(--z-sticky);display:flex;flex-direction:column;gap:2px;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));background:var(--Nav);box-shadow:var(--ShadowRail)}
 .rail-brand{display:flex;align-items:center;gap:calc(var(--space-sm) + var(--space-xs));padding:0 var(--space-sm) calc(var(--space-sm) + var(--space-xs));border:0;background:none;color:var(--Link);font:800 var(--font-size-body-lg)/1.3 var(--font);text-align:left;text-decoration:none;flex:none;cursor:pointer}
@@ -74,17 +53,13 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--Primary)}
 .rail::-webkit-scrollbar,.workspace::-webkit-scrollbar{width:8px;height:8px}
 .rail::-webkit-scrollbar-thumb{background:var(--Borders);border-radius:var(--radius-sm)}
 .workspace{min-width:0;padding:clamp(28px,4vw,56px) clamp(16px,4vw,48px)}
-/* ---------- En-tête de page ---------- */
 .Eyebrow{display:block;font-size:var(--font-size-body-sm);font-weight:800;text-transform:uppercase;color:var(--Link);margin-bottom:calc(var(--space-sm) + var(--space-xs))}
 .MainTitle{margin:0;font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
 .MainDesc{margin:calc(var(--space-sm) + var(--space-xs)) 0 0;color:var(--Mu);max-width:60ch}
 .PageHead,.SectionTitle{margin:0 0 var(--space-xl);text-align:left}
 .PageHead{max-width:720px}
-/* Titre bicolore : noir + mots d'accent dans la couleur de l'app */
 :is(h1,h2) em{font-style:normal;color:var(--Link)}
-/* ---------- Cartes ---------- */
 .card,.Card{padding:var(--CardPad);background:var(--Card);border:1px solid var(--Borders);border-radius:var(--R);box-shadow:var(--Shadow)}
-/* ---------- Boutons (pilules) ---------- */
 .btn,.BtnSolid,.ArrowBtn,.BtnMain,.btn-ghost,.Ghost,.BtnGhost{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);padding:calc(var(--space-sm) + var(--space-xs)) var(--space-lg);border:1.5px solid transparent;border-radius:var(--Pill);font:inherit;font-size:var(--font-size-body-md);font-weight:800;line-height:1.1;white-space:nowrap;max-width:100%;text-decoration:none;cursor:pointer;transition:background-color var(--duration-surface-enter) var(--ease-surface-enter),color var(--duration-surface-enter) var(--ease-surface-enter),box-shadow var(--duration-surface-enter) var(--ease-surface-enter),border-color var(--duration-state-change) var(--ease-state-change)}
 .btn-accent,.BtnSolid,.ArrowBtn,.BtnMain{background:var(--Primary);color:var(--white);border-color:var(--Primary)}
 .btn-accent:hover,.BtnSolid:hover,.ArrowBtn:hover,.BtnMain:hover{background:var(--white);color:var(--DarkPrimary);box-shadow:0 8px 20px rgba(var(--PrimaryRGB),.3)}
@@ -93,7 +68,6 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--Primary)}
 .btn-sm,.BtnSolid.sm,.Ghost{padding:var(--space-sm) calc(var(--space-md) + var(--space-xs));font-size:var(--font-size-body-sm)}
 :is(.btn,.BtnSolid,.ArrowBtn,.BtnMain,.btn-ghost,.Ghost,.BtnGhost):disabled{opacity:.45;cursor:not-allowed}
 :is(.btn-accent,.BtnSolid,.ArrowBtn,.BtnMain):disabled:hover{background:var(--Primary);color:var(--white);box-shadow:none}
-/* ---------- Champs ---------- */
 .Input,.num,.text-input,select,textarea,input:where(:not([type]),[type=text],[type=email],[type=number],[type=search],[type=url],[type=tel],[type=password],[type=date],[type=time]){width:100%;padding:calc(var(--space-sm) + var(--space-xs)) var(--space-md);border:1px solid var(--Borders);border-radius:var(--R3);background:var(--Card);color:var(--Tx);transition:border-color var(--duration-state-change) var(--ease-state-change),box-shadow var(--duration-state-change) var(--ease-state-change)}
 .Input:hover,
 .num:hover,
@@ -113,13 +87,11 @@ input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--Tx)
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:16px;border-radius:var(--radius-full);background:var(--Primary);margin-top:-7px;border:0;cursor:pointer}
 input[type=range]::-moz-range-track{height:1px;background:var(--Tx)}
 input[type=range]::-moz-range-thumb{width:34px;height:16px;border-radius:var(--radius-full);background:var(--Primary);border:0;cursor:pointer}
-/* ---------- Interrupteur ---------- */
 .Toggle{display:inline-flex;flex:none}
 .Toggle input[type="checkbox"]{position:relative;display:block;flex:none;width:42px;height:24px;margin:0;padding:0;border:0;appearance:none;-webkit-appearance:none;border-radius:var(--Pill);background:var(--DarkBorders);cursor:pointer;transition:background var(--duration-state-change) var(--ease-state-change)}
 .Toggle input[type="checkbox"]::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--white);box-shadow:0 1px 2px var(--alpha-black-25);transition:left var(--duration-state-change) var(--ease-state-change)}
 .Toggle input[type="checkbox"]:checked{background:var(--Primary)}
 .Toggle input[type="checkbox"]:checked::after{left:21px}
-/* ---------- Liens du réseau Lennouille ---------- */
 .rail-credit{display:block;flex:none;margin-top:calc(var(--space-sm) + var(--space-xs));padding:calc(var(--space-sm) + var(--space-xs)) var(--space-md) 0;border-top:1px solid var(--Borders);font-size:var(--font-size-label-sm);font-weight:700;line-height:1.3;color:var(--MinMuted);text-decoration:none}
 .rail-credit:hover{color:var(--Link);text-decoration:underline}
 .SiteFoot{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--space-sm) + var(--space-xs)) var(--space-lg);margin-top:clamp(48px,6vw,80px);padding-top:calc(var(--space-md) + var(--space-xs));border-top:1px solid var(--Borders);font-size:var(--font-size-body-sm)}
@@ -127,13 +99,11 @@ input[type=range]::-moz-range-thumb{width:34px;height:16px;border-radius:var(--r
 .SiteFoot a:hover{text-decoration:underline}
 .SiteFoot nav{display:flex;flex-wrap:wrap;gap:var(--space-sm) calc(var(--space-md) + var(--space-xs))}
 @media(pointer:coarse){.SiteFoot a{display:inline-flex;align-items:center;min-height:44px}}
-/* ---------- Fenêtres modales ---------- */
 .Overlay{position:fixed;inset:0;z-index:var(--z-popover);display:flex;align-items:center;justify-content:center;padding:var(--space-md);background:var(--Scrim)}
 .Modal{padding:calc(var(--space-lg) + var(--space-xs));border:1px solid var(--Borders);border-radius:var(--R);background:var(--Card);color:var(--Tx);box-shadow:var(--ShadowModal)}
 dialog.Modal{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);max-height:calc(100dvh - 32px);overflow:hidden}
 dialog.Modal[open]{display:flex;flex-direction:column}
 dialog.Modal::backdrop{background:var(--Scrim)}
-/* ---------- Toast d'erreur ---------- */
 .ToastContainer{position:fixed;right:24px;bottom:24px;z-index:var(--z-toast);display:flex;flex-direction:column;gap:calc(var(--space-sm) + var(--space-xs));width:min(380px,calc(100vw - 48px));pointer-events:none}
 .Toast{display:flex;align-items:flex-start;gap:calc(var(--space-sm) + var(--space-xs));padding:var(--space-md) var(--space-md);border-radius:var(--radius-xl);background:var(--Card);border:1px solid rgba(229,62,62,.3);border-left:3px solid var(--Danger);box-shadow:var(--ShadowPop);pointer-events:auto;animation:ToastIn var(--duration-surface-enter) var(--ease-surface-enter)}
 .Toast.ToastOut{animation:ToastOut var(--duration-surface-enter) var(--ease-surface-enter) forwards}
@@ -145,7 +115,6 @@ dialog.Modal::backdrop{background:var(--Scrim)}
 .ToastClose:hover{color:var(--Tx)}
 @keyframes ToastIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes ToastOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(8px) scale(.98)}}
-/* ---------- Palette « Aller à… » (Audits et Outils) ---------- */
 .PaletteBtn{display:flex;align-items:center;gap:calc(var(--space-sm) + var(--space-xs));width:100%;margin:0 0 var(--space-sm);padding:var(--space-sm) var(--space-md);border:1px solid var(--Borders);border-radius:var(--Pill);background:var(--Card);color:var(--MinMuted);font:inherit;font-size:var(--font-size-body-sm);font-weight:600;text-align:left;cursor:pointer;flex:none;transition:border-color var(--duration-state-change) var(--ease-state-change),color var(--duration-state-change) var(--ease-state-change)}
 .PaletteBtn:hover{border-color:var(--Primary);color:var(--Link)}
 .PaletteBtn .pal-ic{display:block;width:16px;height:16px;flex:none}
@@ -163,10 +132,8 @@ dialog.Modal.Palette{align-self:flex-start;margin:min(12vh,96px) auto auto;paddi
 .PalEmpty{margin:0;padding:var(--space-lg) calc(var(--space-sm) + var(--space-xs));text-align:center;color:var(--MinMuted)}
 .PalHint{display:flex;flex-wrap:wrap;gap:var(--space-sm) calc(var(--space-md) + var(--space-xs));margin:0;padding:calc(var(--space-sm) + var(--space-xs)) var(--space-md);border-top:1px solid var(--Borders);font-size:var(--font-size-label-sm);color:var(--MinMuted)}
 @media(pointer:coarse){.PaletteBtn kbd,.PalHint{display:none}}
-/* ---------- Pastilles ---------- */
 .Badge,.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);padding:var(--space-sm) var(--space-md);border-radius:var(--Pill);font-size:var(--font-size-label-sm);font-weight:600;line-height:1.3;flex:none}
 .Badge,.badge-accent{background:linear-gradient(135deg,var(--Primary),var(--DarkPrimary));color:var(--white)}
-/* ---------- Mobile : barre du haut + menu en feuille (navsheet.js) ---------- */
 .MobileTop,.rail-sheet-head,.rail-scrim{display:none}
 @media(max-width:860px){
   :root{--CardPad:20px}
@@ -203,12 +170,6 @@ dialog.Modal.Palette{align-self:flex-start;margin:min(12vh,96px) auto auto;paddi
   .Toggle input[type="checkbox"]{width:46px;height:28px}
   .Toggle input[type="checkbox"]::after{width:22px;height:22px}
 }
-/* ===== fin du socle commun ===== */
-/* =====================================================================
-   DA LENNOUILLE — couche commune (bleu, dégradé, cercles, verre)
-   Bloc IDENTIQUE à Audits/auditeur.css : à recopier tel quel dans chaque app.
-   Les règles propres à une app sont dans la section « COMPOSANTS » plus bas.
-   ===================================================================== */
 @font-face{font-family:"Montserrat";src:url("fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
   --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;--Display:"Syne",system-ui,sans-serif;
@@ -489,11 +450,6 @@ th:last-child{border-top-right-radius:8px}
 #main .RowAct button,#main .row>button,#main td>button,#main span>button{min-width:var(--Target)}
 .rail-end button,.rail-end a,.rail-credit{min-height:var(--TargetSm);display:inline-flex;align-items:center;justify-content:center}
 
-/* =====================================================================
-   DESIGN SYSTEM — tokens (3 couches : primitives → sémantiques → composants)
-   Source de vérité : design-system/DESIGN.md. Aucune valeur en dur dans les composants.
-   ===================================================================== */
-/* Couche 1 — primitives : valeurs brutes, nommées par échelle. À n'utiliser que dans les tokens sémantiques. */
 :root{
   --white:#FFFFFF;
   --blue-50:#F4F8FE;--blue-100:#CFE3FB;--blue-125:#E8F1FD;--blue-150:#DCEAFD;--blue-200:#A9CDF6;--blue-300:#7DB4F5;--blue-400:#4FA0EE;--blue-450:#1A66C8;--blue-500:#1860C0;
@@ -504,10 +460,8 @@ th:last-child{border-top-right-radius:8px}
   --alpha-navy-35:rgba(0,28,120,.35);--alpha-navy-38:rgba(0,24,110,.38);--alpha-navy-45:rgba(0,24,110,.45);--alpha-navy-50:rgba(0,24,110,.5);--alpha-navy-55:rgba(0,16,64,.55);
   --alpha-ink-6:rgba(10,26,77,.06);--alpha-ink-12:rgba(10,26,77,.12);--alpha-ink-28:rgba(10,26,77,.28);--alpha-ink-35:rgba(10,26,77,.35);
 
-  /* Transparences (primitives générées par l'audit) */
   --alpha-black-10:rgba(0,0,0,.1);--alpha-black-12:rgba(0,0,0,.12);--alpha-black-18:rgba(0,0,0,.18);--alpha-black-20:rgba(0,0,0,.2);--alpha-black-25:rgba(0,0,0,.25);--alpha-black-28:rgba(0,0,0,.28);--alpha-black-30:rgba(0,0,0,.3);--alpha-black-35:rgba(0,0,0,.35);--alpha-black-40:rgba(0,0,0,.4);--alpha-black-45:rgba(0,0,0,.45);--alpha-black-5:rgba(0,0,0,.05);--alpha-black-50:rgba(0,0,0,.5);--alpha-black-55:rgba(0,0,0,.55);--alpha-black-60:rgba(0,0,0,.6);--alpha-black-65:rgba(0,0,0,.65);--alpha-navy-5-72:rgba(0,20,90,.72);--alpha-white-18:rgba(255,255,255,.18);--alpha-white-25:rgba(255,255,255,.25);--alpha-white-28:rgba(255,255,255,.28);--alpha-white-30:rgba(255,255,255,.3);--alpha-white-50:rgba(255,255,255,.5);--alpha-white-60:rgba(255,255,255,.6);--alpha-white-88:rgba(255,255,255,.88);--alpha-white-9:rgba(255,255,255,.09);--alpha-white-90:rgba(255,255,255,.9);
 }
-/* Couche 2 — sémantiques : rôles. Les thèmes réassignent ces tokens ; les composants ne lisent que eux. */
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
   --color-background:var(--blue-600);--color-on-background:var(--white);
   --color-surface:var(--blue-800);--color-on-surface:var(--white);
@@ -531,7 +485,6 @@ th:last-child{border-top-right-radius:8px}
   --color-error:var(--red-700);--color-success:var(--green-700);--color-warning:var(--amber-700);--color-warning-container:rgba(180,83,9,.12);
   --color-focus-ring:var(--blue-600);--color-scrim:var(--alpha-navy-55);
 }
-/* Alias hérités : les anciens noms pointent vers les tokens sémantiques (ne plus créer d'usage nouveau). */
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]),:root[data-theme="light"]{
   --Bg:var(--color-background);--Card:var(--color-surface-glass);--Field:var(--color-surface-field);--Nav:var(--color-surface-nav);
   --Tx:var(--color-text);--Mu:var(--color-text-subtle);--MinMuted:var(--color-text-subtlest);
@@ -542,7 +495,6 @@ th:last-child{border-top-right-radius:8px}
   --DangerTx:var(--color-error);--OkTx:var(--color-success);--WarnTx:var(--color-warning);--WarnBg:var(--color-warning-container);
   --Scrim:var(--color-scrim);--Ring:var(--color-focus-ring);
 }
-/* Échelles fermées (base 4 px, pas principal 8 px) */
 :root{
   --space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2rem;--space-2xl:3rem;--space-3xl:4rem;--space-4xl:6rem;
   --radius-none:0;--radius-sm:.25rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;
@@ -559,13 +511,9 @@ th:last-child{border-top-right-radius:8px}
   --ease-state-change:ease-out;--ease-surface-enter:cubic-bezier(0.2,0,0,1);--ease-surface-exit:cubic-bezier(0.3,0,1,1);
   --focus-ring-width:2px;--focus-ring-offset:2px;
   --container-max:75rem;
-  /* breakpoints (documentation : une media query ne lit pas var()) sm 40rem · md 48rem · lg 64rem · xl 80rem */
 }
-/* Accessibilité par construction */
 :focus-visible{outline:var(--focus-ring-width) solid var(--color-focus-ring);outline-offset:var(--focus-ring-offset)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-/* Plancher de cible : 44 px de haut minimum (loi de Fitts), espacement de 8 px entre cibles voisines.
-   !important assumé : c'est un plancher d'accessibilité que les règles d'app ne doivent pas abaisser. */
 :is(button,select,summary,[role="button"],[role="tab"],.rail-btn,.btn,.btn-sm,.lnkbtn,.skip-link,nav a,.SiteFoot a,.rail-credit,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]):not([type="file"])){min-block-size:var(--size-target)!important}
 :is(button,[role="button"],[role="tab"],summary,.btn,.lnkbtn,.skip-link,nav a,.rail-credit){min-inline-size:var(--size-target)!important}
 :is(.SiteFoot a,.rail-credit,.btn,.btn-sm,.lnkbtn,.skip-link){display:inline-flex;align-items:center}
@@ -575,9 +523,7 @@ th:last-child{border-top-right-radius:8px}
 .rail-btn+.rail-btn{margin-block-start:var(--space-sm)}
 .rail-brand{margin-block-end:var(--space-sm)}
 :where(p,li,dd,.Hint,.MainDesc,.StepDesc,.desc,.note){max-inline-size:var(--measure-text)}
-/* <<<<<<<<<< PARTIE 1 — BASE COMMUNE (fin) <<<<<<<<<< */
 
-/* >>>>>>>>>> PARTIE 2 — RÈGLES PROPRES À LABORATOIRE >>>>>>>>>> */
 :root{--Chk1:#d9d2c8;--Chk2:#f3efe8;--Overlay:rgba(255,255,255,.86)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--Chk1:#2c2c30;--Chk2:#1f1f22;--Overlay:rgba(20,20,22,.86)}}
 :root[data-theme="dark"]{--Chk1:#2c2c30;--Chk2:#1f1f22;--Overlay:rgba(20,20,22,.86)}
@@ -1074,7 +1020,6 @@ textarea.gr-code.text-input{height:210px}
 .fx-chip{width:34px;height:34px;border-radius:var(--radius-md);border:2px solid transparent;background:var(--c);color:var(--white);font-weight:700;cursor:pointer;padding:0;min-height:0;box-shadow:none}
 .fx-chip.is-sel{border-color:var(--Tx)}
 .fx-props{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:calc(var(--space-sm) + var(--space-xs))}
-/* Banc d'essai typo */
 .bc-gauge{position:relative;height:8px;border-radius:var(--radius-full);background:color-mix(in srgb,currentColor 12%,transparent);margin:var(--space-xs) 0 calc(var(--space-sm) + var(--space-xs))}
 .bc-zone{position:absolute;left:45%;width:30%;top:0;bottom:0;border-radius:var(--radius-full);background:color-mix(in srgb,#2f9e5b 55%,transparent)}
 .bc-gauge i{position:absolute;top:-3px;width:4px;height:14px;border-radius:var(--radius-sm);background:currentColor;transform:translateX(-50%);transition:left var(--duration-state-change) var(--ease-state-change)}
@@ -1084,7 +1029,6 @@ textarea.gr-code.text-input{height:210px}
 .bc-wrap{overflow:auto;padding:var(--space-sm) 2px}
 .bc-pv{max-width:100%}
 .bc-css{margin:0;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--font-size-body-sm)}
-/* Redirections et mots de passe */
 .rd-warn{margin:0;padding-left:calc(var(--space-md) + var(--space-xs));font-size:var(--font-size-body-sm);color:#c2410c}
 .mp-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-sm)}
 .mp-list li{display:flex;gap:calc(var(--space-sm) + var(--space-xs));align-items:center;justify-content:space-between}
@@ -1094,9 +1038,6 @@ textarea.gr-code.text-input{height:210px}
 .lg-doc h2{margin:0 0 calc(var(--space-sm) + var(--space-xs))}
 .lg-doc h3{margin:calc(var(--space-md) + var(--space-xs)) 0 var(--space-sm);font-size:var(--font-size-body-md)}
 .lg-doc p{margin:0 0 var(--space-sm);line-height:1.55}
-/* =====================================================================
-   COMPOSANTS — propres à LennLabo (DA Lennouille)
-   ===================================================================== */
 .home-mark{display:none}
 .home{max-width:1400px}
 .home-head{padding-bottom:var(--space-lg)}
@@ -1114,7 +1055,6 @@ textarea.gr-code.text-input{height:210px}
 :root[data-theme="light"] .hub-ic{background:#CFE3FB;color:#0A4AB5}
 .hub-head h2,h3.sec{font-family:var(--Display);font-weight:700}
 .hub-head h2{font-size:clamp(1.5rem,2.6vw,2rem)}
-/* Cartes d'outils */
 .tool-card,.control-card,.stage,.stat-strip,.dropzone,.ct-score,.notice-info,.badge-neutral{background:var(--Card);border:1px solid var(--Borders);border-radius:var(--radius-lg);box-shadow:none}
 :root:not([data-theme="light"]) :is(.tool-card,.control-card,.stage,.stat-strip,.dropzone,.ct-score){background:linear-gradient(180deg,rgba(0,24,110,.5),rgba(0,24,110,.38));border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(8px)}
 :root[data-theme="light"] :is(.tool-card,.control-card,.stage,.stat-strip,.dropzone,.ct-score){background:#fff}
@@ -1130,7 +1070,6 @@ textarea.gr-code.text-input{height:210px}
 .tool-num{font-family:var(--Display);-webkit-text-stroke:1.5px var(--Link);color:transparent}
 .tool-go{color:var(--Tx)}
 .control-card h3{font-family:var(--Display);font-weight:800;font-size:var(--font-size-label-sm);letter-spacing:.08em;text-transform:uppercase;color:var(--Link)}
-/* Contrôles */
 .seg{border-color:var(--Borders)}
 .seg button{color:var(--Mu);font-family:var(--font)}
 .seg button:hover{background:var(--alpha-white-12)}
@@ -1150,14 +1089,12 @@ textarea.gr-code.text-input{height:210px}
 input[type="color"]{background:var(--Field);border-color:var(--Borders)}
 .text-input,textarea.text-input{min-height:40px}
 textarea.text-input{min-height:110px}
-/* Zone de dépôt */
 .dropzone{border:2px dashed var(--DarkBorders)}
 .dropzone:hover,.dropzone.is-drag{border-color:var(--Tx);background:var(--alpha-white-12)}
 :root[data-theme="light"] .dropzone:hover,:root[data-theme="light"] .dropzone.is-drag{border-color:#0A4AB5;background:#F4F8FE}
 .dropzone .dz-icon{color:var(--Tx)}
 :root[data-theme="light"] .dropzone .dz-icon{color:#0A4AB5}
 .dropzone .dz-title{font-family:var(--Display);font-weight:700}
-/* Aperçus, résultats */
 .stat .k{color:var(--MinMuted)}
 .stat .v{font-family:var(--Display)}
 .notice-warn,.badge-warn{background:rgba(255,224,178,.14);color:#FFE0B2}
