@@ -45,7 +45,7 @@
   const box = (id, label, ph) => `<div class="df-in"><div class="df-in-head"><label for="${id}">${label}</label><span class="df-in-tools"><span class="hint" id="${id}-n"></span><button type="button" class="Ghost" data-load="${id}">Ouvrir un fichier</button></span></div><textarea class="text-input df-ta" id="${id}" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${ph}" wrap="off"></textarea><input type="file" id="${id}-f" hidden></div>`;
 
   mk('diff', `<div class="stage-col">
-    <div class="card df-inputs">${box('df-a', 'Version A (originale)', 'Collez ici le texte ou le code d’origine')}${box('df-b', 'Version B (modifiée)', 'Collez ici la nouvelle version')}</div>
+    <div class="card df-inputs">${box('df-a', 'Version A (originale)', 'Colle ici le texte ou le code d’origine')}${box('df-b', 'Version B (modifiée)', 'Colle ici la nouvelle version')}</div>
     <div class="card df-result" id="df-result" hidden>
       <div class="df-bar"><div class="df-stats" id="df-stats"></div></div>
       <div class="df-out" id="df-out" tabindex="0" role="region" aria-label="Différences"></div>
@@ -127,7 +127,7 @@
       if (i >= MAXROWS) { cut = true; break; }
       html += f(rows[i]);
     }
-    if (cut) html += `<p class="df-cut">Affichage limité aux ${MAXROWS} premières lignes : réduisez le contexte ou comparez des extraits. Le patch exporté contient tout.</p>`;
+    if (cut) html += `<p class="df-cut">Affichage limité aux ${MAXROWS} premières lignes : réduis le contexte ou compare des extraits. Le patch exporté contient tout.</p>`;
     out.className = 'df-out ' + (view === 'side' ? 'is-side' : 'is-uni');
     out.innerHTML = html;
   }

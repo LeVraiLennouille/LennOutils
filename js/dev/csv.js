@@ -10,7 +10,7 @@
   mk('csv', `<div class="stage-col">
     <div class="card fm-pane">
       <div class="df-in-head"><label for="cs-in">Données d’entrée</label><span class="df-in-tools"><span class="hint" id="cs-in-n"></span><button type="button" class="Ghost" id="cs-open">Ouvrir un fichier</button></span></div>
-      <textarea class="text-input df-ta fm-ta" id="cs-in" spellcheck="false" autocomplete="off" wrap="off" placeholder="Collez ici un CSV, un tableau copié depuis Excel, un JSON ou un tableau Markdown"></textarea>
+      <textarea class="text-input df-ta fm-ta" id="cs-in" spellcheck="false" autocomplete="off" wrap="off" placeholder="Colle ici un CSV, un tableau copié depuis Excel, un JSON ou un tableau Markdown"></textarea>
       <input type="file" id="cs-file" accept=".csv,.tsv,.txt,.json,.md,text/*" hidden>
       <div class="qr-msg is-error" id="cs-err" hidden></div>
     </div>

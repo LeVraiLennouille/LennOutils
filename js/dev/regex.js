@@ -12,7 +12,7 @@
     </div>
     <div class="card rx-card">
       <div class="df-in-head"><label for="rx-text">Texte à tester</label><span class="hint" id="rx-count"></span></div>
-      <textarea class="text-input df-ta rx-ta" id="rx-text" spellcheck="false" wrap="soft" placeholder="Collez ou saisissez le texte à analyser"></textarea>
+      <textarea class="text-input df-ta rx-ta" id="rx-text" spellcheck="false" wrap="soft" placeholder="Colle ou saisis le texte à analyser"></textarea>
     </div>
     <div class="card rx-card"><div class="df-in-head"><h3 class="lr-h">Correspondances surlignées</h3></div><div class="rx-hl" id="rx-hl" tabindex="0"></div></div>
     <div class="card rx-card"><div class="df-in-head"><h3 class="lr-h">Détail des correspondances</h3></div><div class="rx-list" id="rx-list"></div></div>
@@ -62,7 +62,7 @@
 
   function explainHtml(src, fl) {
     const items = RegexCore.explain(src, fl);
-    return items.length ? items.map(x => `<div class="rx-ex-row" style="--d:${x.depth}"><code>${esc(x.t)}</code><span>${esc(x.d)}</span></div>`).join('') : '<p class="hint">Saisissez une expression pour obtenir son explication.</p>';
+    return items.length ? items.map(x => `<div class="rx-ex-row" style="--d:${x.depth}"><code>${esc(x.t)}</code><span>${esc(x.d)}</span></div>`).join('') : '<p class="hint">Saisis une expression pour obtenir son explication.</p>';
   }
 
   async function run() {
@@ -79,10 +79,10 @@
     try { r = await execute({ pattern: pat, flags: fl, text, replacement: rep === '' ? null : rep, limit: 500 }); }
     catch (e) {
       err.hidden = false;
-      err.textContent = e.message === 'timeout' ? 'Expression trop lente à évaluer sur ce texte (risque de retour sur trace catastrophique). Simplifiez-la ou raccourcissez le texte.' : e.message;
+      err.textContent = e.message === 'timeout' ? 'Expression trop lente à évaluer sur ce texte (risque de retour sur trace catastrophique). Simplifie-la ou raccourcis le texte.' : e.message;
       return;
     }
-    $('#rx-hl', host).innerHTML = text ? highlight(text, r.matches) : '<p class="hint">Saisissez un texte à tester.</p>';
+    $('#rx-hl', host).innerHTML = text ? highlight(text, r.matches) : '<p class="hint">Saisis un texte à tester.</p>';
     const n = r.matches.length;
     $('#rx-list', host).innerHTML = n
       ? `<p class="hint">${n}${r.truncated ? '+' : ''} correspondance${n > 1 ? 's' : ''}${r.truncated ? ' (limitées à 500)' : ''}</p>` + r.matches.slice(0, 200).map((m, i) => {

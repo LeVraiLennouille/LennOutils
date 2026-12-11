@@ -134,9 +134,9 @@
 
   const PRESETS = [
     { id: 'email', label: 'Adresse e-mail', p: '[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+', f: 'g', s: 'Contact : jean.dupont@exemple.fr ou support+aide@mon-site.com.\nPas une adresse : jean@ ou @exemple.' },
-    { id: 'url', label: 'Adresse web', p: 'https?:\\/\\/[^\\s/$.?#].[^\\s]*', f: 'gi', s: 'Visitez https://lennouille.fr/outils?x=1 ou http://exemple.com/page#haut pour en savoir plus.' },
+    { id: 'url', label: 'Adresse web', p: 'https?:\\/\\/[^\\s/$.?#].[^\\s]*', f: 'gi', s: 'Visite https://lennouille.fr/outils?x=1 ou http://exemple.com/page#haut pour en savoir plus.' },
     { id: 'date', label: 'Date JJ/MM/AAAA', p: '\\b(0?[1-9]|[12]\\d|3[01])\\/(0?[1-9]|1[0-2])\\/(\\d{4})\\b', f: 'g', s: 'Rendez-vous le 05/03/2026, puis le 31/12/2026. Date invalide : 32/13/2026.' },
-    { id: 'tel', label: 'Téléphone français', p: '(?:\\+33|0)[1-9](?:[ .-]?\\d{2}){4}', f: 'g', s: 'Appelez le 06 12 34 56 78, le 01.23.45.67.89 ou le +33 7 98 76 54 32.' },
+    { id: 'tel', label: 'Téléphone français', p: '(?:\\+33|0)[1-9](?:[ .-]?\\d{2}){4}', f: 'g', s: 'Appelle le 06 12 34 56 78, le 01.23.45.67.89 ou le +33 7 98 76 54 32.' },
     { id: 'cp', label: 'Code postal français', p: '\\b(?:0[1-9]|[1-8]\\d|9[0-5]|2[AB])\\d{3}\\b', f: 'g', s: '86000 Poitiers, 75001 Paris, 20000 Ajaccio, 99999 inexistant.' },
     { id: 'hex', label: 'Couleur hexadécimale', p: '#(?:[0-9a-fA-F]{3}){1,2}\\b', f: 'g', s: 'color: #ff6b2d; background: #FFF; border: 1px solid #1a1a1a; invalide: #12345' },
     { id: 'ip', label: 'Adresse IPv4', p: '\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b', f: 'g', s: 'Serveur 192.168.0.1, passerelle 10.0.0.254, invalide 256.1.1.1.' },

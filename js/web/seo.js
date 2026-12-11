@@ -32,8 +32,8 @@
 
   mk('seo', `<div class="stage-col">
     <div class="card seo-card">
-      <div class="field"><div class="field-row"><label for="seo-title">Titre de la page</label><span class="seo-count" id="seo-title-c"></span></div><input type="text" id="seo-title" placeholder="Votre titre, 60 caractères environ" autocomplete="off"><div class="cn-gauge"><i id="seo-title-g"></i></div></div>
-      <div class="field"><div class="field-row"><label for="seo-desc">Description</label><span class="seo-count" id="seo-desc-c"></span></div><textarea class="text-input" id="seo-desc" rows="3" placeholder="Résumez la page en 160 caractères environ"></textarea><div class="cn-gauge"><i id="seo-desc-g"></i></div></div>
+      <div class="field"><div class="field-row"><label for="seo-title">Titre de la page</label><span class="seo-count" id="seo-title-c"></span></div><input type="text" id="seo-title" placeholder="Ton titre, 60 caractères environ" autocomplete="off"><div class="cn-gauge"><i id="seo-title-g"></i></div></div>
+      <div class="field"><div class="field-row"><label for="seo-desc">Description</label><span class="seo-count" id="seo-desc-c"></span></div><textarea class="text-input" id="seo-desc" rows="3" placeholder="Résume la page en 160 caractères environ"></textarea><div class="cn-gauge"><i id="seo-desc-g"></i></div></div>
       <ul class="seo-tips" id="seo-tips"></ul>
     </div>
     <div class="card seo-card"><div class="df-in-head"><h3 class="lr-h">Aperçu</h3>${seg('seo-view', [['google', 'Google'], ['mobile', 'Mobile'], ['facebook', 'Facebook'], ['linkedin', 'LinkedIn'], ['x', 'X']], 'google')}</div>
@@ -84,7 +84,7 @@
   }
 
   function stage() {
-    const title = v('seo-title') || 'Titre de votre page', desc = v('seo-desc') || 'La description de votre page apparaîtra ici. Rédigez-la pour donner envie de cliquer.';
+    const title = v('seo-title') || 'Titre de ta page', desc = v('seo-desc') || 'La description de ta page apparaîtra ici. Rédige-la pour donner envie de cliquer.';
     const url = v('seo-url'), site = v('seo-site') || domainOf(url) || 'exemple.fr', dom = domainOf(url) || 'exemple.fr';
     const st = $('#seo-stage', host);
     if (S.view === 'google') {
@@ -130,17 +130,17 @@
     const title = v('seo-title'), desc = v('seo-desc'), url = v('seo-url'), img = v('seo-img');
     const out = [];
     const tpx = title ? measure(title, '20px ' + ARIAL) : 0;
-    if (!title) out.push(['warn', 'Ajoutez un titre : c’est l’élément le plus important pour le référencement.']);
+    if (!title) out.push(['warn', 'Ajoute un titre : c’est l’élément le plus important pour le référencement.']);
     else if (title.length > 60 || tpx > 600) out.push(['bad', `Le titre fait ${title.length} caractères (≈ ${Math.round(tpx)} px) : Google le tronquera au-delà de 600 px environ.`]);
-    else if (title.length < 30) out.push(['warn', 'Titre court : profitez de 50 à 60 caractères pour y placer vos mots-clés.']);
+    else if (title.length < 30) out.push(['warn', 'Titre court : profite de 50 à 60 caractères pour y placer tes mots-clés.']);
     else out.push(['ok', 'Longueur du titre adaptée.']);
-    if (!desc) out.push(['warn', 'Ajoutez une description : sans elle, Google en choisira une à votre place.']);
+    if (!desc) out.push(['warn', 'Ajoute une description : sans elle, Google en choisira une à ta place.']);
     else if (desc.length > 160) out.push(['bad', `La description fait ${desc.length} caractères : elle sera coupée vers 155 à 160.`]);
-    else if (desc.length < 70) out.push(['warn', 'Description courte : visez 120 à 160 caractères.']);
+    else if (desc.length < 70) out.push(['warn', 'Description courte : vise 120 à 160 caractères.']);
     else out.push(['ok', 'Longueur de la description adaptée.']);
-    if (url && !/^https:\/\//i.test(url)) out.push(['warn', 'Utilisez une adresse en https:// pour l’URL canonique.']);
+    if (url && !/^https:\/\//i.test(url)) out.push(['warn', 'Utilise une adresse en https:// pour l’URL canonique.']);
     if (!img && !S.img) out.push(['warn', 'Sans image, les partages sur les réseaux seront peu attrayants (1200 × 630 px conseillé).']);
-    else if (!img && S.img) out.push(['warn', 'Pour les balises, renseignez l’adresse publique de l’image (l’image locale ne sert qu’à l’aperçu).']);
+    else if (!img && S.img) out.push(['warn', 'Pour les balises, renseigne l’adresse publique de l’image (l’image locale ne sert qu’à l’aperçu).']);
     $('#seo-tips', host).innerHTML = out.map(t => `<li class="seo-tip is-${t[0]}">${esc(t[1])}</li>`).join('');
   }
 

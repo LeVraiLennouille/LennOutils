@@ -12,7 +12,7 @@
   mk('format', `<div class="stage-col">
     <div class="card fm-pane">
       <div class="df-in-head"><label for="fm-in">Code d’entrée</label><span class="df-in-tools"><span class="hint" id="fm-in-n"></span><button type="button" class="Ghost" id="fm-open">Ouvrir un fichier</button></span></div>
-      <textarea class="text-input df-ta fm-ta" id="fm-in" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="Collez ici du HTML, du CSS, du JavaScript ou du JSON"></textarea>
+      <textarea class="text-input df-ta fm-ta" id="fm-in" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="Colle ici du HTML, du CSS, du JavaScript ou du JSON"></textarea>
       <input type="file" id="fm-file" hidden>
       <div class="qr-msg is-error" id="fm-err" hidden></div>
     </div>
@@ -26,7 +26,7 @@
       <div class="card control-card"><h3>Action</h3>${seg('fm-mode', [['fmt', 'Formater'], ['min', 'Minifier']], 'fmt')}
         <div class="field fm-indent"><label for="fm-indent">Indentation</label><select id="fm-indent"><option value="2" selected>2 espaces</option><option value="4">4 espaces</option><option value="tab">Tabulation</option></select></div>
         <div id="fm-json-opts">${tog('fm-sort', 'Trier les clés (JSON)', false)}${tog('fm-tol', 'Accepter commentaires et virgules finales (JSON)', false)}</div>
-        <p class="hint" id="fm-min-note" hidden>La minification supprime les commentaires et les espaces inutiles sans renommer vos variables : le comportement du code reste identique.</p>
+        <p class="hint" id="fm-min-note" hidden>La minification supprime les commentaires et les espaces inutiles sans renommer tes variables : le comportement du code reste identique.</p>
       </div>
       <div class="card control-card"><h3>Résultat</h3><div class="df-btns">
         <button type="button" class="btn btn-accent btn-block" id="fm-copy" disabled>Copier le résultat</button>
@@ -60,7 +60,7 @@
     if (!text.trim()) { OUT.value = ''; $('#fm-out-n', host).textContent = ''; $('#fm-stat', host).textContent = ''; $('#fm-detected', host).textContent = ''; dis(true); lastLang = null; return; }
     const lang = S.lang === 'auto' ? detect(text, S.file) : S.lang;
     lastLang = lang;
-    $('#fm-detected', host).textContent = S.lang === 'auto' ? (lang ? 'Détecté : ' + LANGS[lang].label : 'Langage non reconnu : choisissez-le ci-dessus.') : '';
+    $('#fm-detected', host).textContent = S.lang === 'auto' ? (lang ? 'Détecté : ' + LANGS[lang].label : 'Langage non reconnu : choisis-le ci-dessus.') : '';
     if (!lang) { OUT.value = ''; $('#fm-out-n', host).textContent = ''; $('#fm-stat', host).textContent = ''; dis(true); return; }
     $('#fm-json-opts', host).hidden = lang !== 'json';
     let result;

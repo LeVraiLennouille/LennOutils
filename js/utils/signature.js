@@ -48,11 +48,11 @@
   $('#sg-rich', host).addEventListener('click', async () => {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([pv.innerText], { type: 'text/plain' }) })]);
-      Kit.toast('Signature copiée : collez‑la dans les réglages de votre messagerie.');
+      Kit.toast('Signature copiée : colle‑la dans les réglages de ta messagerie.');
     } catch (e) {
       const r = document.createRange(); r.selectNodeContents(pv);
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      Kit.toast(document.execCommand('copy') ? 'Signature copiée.' : 'Copie impossible : sélectionnez l’aperçu à la main.');
+      Kit.toast(document.execCommand('copy') ? 'Signature copiée.' : 'Copie impossible : sélectionne l’aperçu à la main.');
     }
   });
   render();

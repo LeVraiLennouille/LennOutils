@@ -1,9 +1,9 @@
 (function () {
   'use strict';
   const { $, $$, cl, R, lin, gam, toHex, hsl, fromHsl, hsv, fromHsv, cmyk, fromCmyk, oklab, fromOklab, oklch, fromOklch, ratio, dE, ink, parse, FMT, B, setBase, pub, getLast, css, copy, sw, swRow, cf, rng, bindRng, dz, seg, bindSeg, load, IC, svg, TL, mk, MX, mat, sim, TY } = Colors;
-    mk('extracteur', `<div class="stage-col">${dz('ex', 'PNG, JPG, SVG, WEBP, AVIF ou HEIC')}<div class="stage checkerboard" id="ex-stage"><canvas id="ex-cv" class="stage-media" aria-label="Image : cliquez pour prélever une couleur"></canvas></div><div class="card" id="ex-res" hidden></div></div>
+    mk('extracteur', `<div class="stage-col">${dz('ex', 'PNG, JPG, SVG, WEBP, AVIF ou HEIC')}<div class="stage checkerboard" id="ex-stage"><canvas id="ex-cv" class="stage-media" aria-label="Image : clique pour prélever une couleur"></canvas></div><div class="card" id="ex-res" hidden></div></div>
       <div class="controls-col"><div class="card control-card"><h3>Extraction</h3><div id="ex-mode-w" hidden><div class="field"><label>Source des couleurs</label>${seg('ex-mode', [['px', 'Dominantes (rendu)'], ['svg', 'Déclarées (SVG)']], 'px')}</div></div>${rng('ex-n', 'Nombre de couleurs', 2, 12, 6)}
-      <p class="hint">Cliquez sur l’image pour prélever une couleur précise.</p><button type="button" class="btn btn-accent btn-block" id="ex-exp" hidden>Copier en variables CSS</button><div style="height:8px"></div><button type="button" class="btn btn-ghost btn-block" id="ex-reset" hidden>Changer d’image</button></div></div>`);
+      <p class="hint">Clique sur l’image pour prélever une couleur précise.</p><button type="button" class="btn btn-accent btn-block" id="ex-exp" hidden>Copier en variables CSS</button><div style="height:8px"></div><button type="button" class="btn btn-ghost btn-block" id="ex-reset" hidden>Changer d’image</button></div></div>`);
     let info = null, big = null, small = null, mode = 'px', cols = [], picks = [];
     const D2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2;
     function kmeans(d, k) {

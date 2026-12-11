@@ -62,50 +62,50 @@
   const latinItem = r => cap(latinWords(r, int(r, 3, 6)).join(' '));
 
   const CAKE_STEPS = {
-    preheat: ['Préchauffez le four à 180 °C (th. 6) et beurrez un moule de 22 cm de diamètre', ['', ' pendant que vous préparez la pâte', ', chaleur tournante si possible']],
-    melt: ['Faites fondre le chocolat avec le beurre au bain-marie', [', en remuant de temps en temps', ' jusqu’à obtenir une texture lisse et brillante', ' à feu très doux']],
-    whisk: ['Dans un saladier, fouettez les œufs avec le sucre', [' jusqu’à ce que le mélange blanchisse et double de volume', ' pendant deux bonnes minutes']],
-    mix: ['Versez le chocolat fondu sur les œufs, ajoutez la pincée de sel, puis incorporez la farine tamisée', [' sans trop travailler la pâte', ' à la maryse, délicatement']],
-    pour: ['Versez la pâte dans le moule', [' et lissez la surface', ', puis tapotez légèrement pour chasser les bulles d’air']],
-    bake: ['Enfournez le gâteau', [' pour vingt-cinq minutes environ : le dessus doit être pris, mais le cœur encore tremblotant', ' sur la grille du milieu et surveillez la cuisson']],
-    rest: ['Laissez tiédir le gâteau', [' dix minutes dans son moule avant de le démouler', ' sur une grille pour garder un dessus craquelé']]
+    preheat: ['Préchauffe le four à 180 °C (th. 6) et beurre un moule de 22 cm de diamètre', ['', ' pendant que tu prépares la pâte', ', chaleur tournante si possible']],
+    melt: ['Fais fondre le chocolat avec le beurre au bain-marie', [', en remuant de temps en temps', ' jusqu’à obtenir une texture lisse et brillante', ' à feu très doux']],
+    whisk: ['Dans un saladier, fouette les œufs avec le sucre', [' jusqu’à ce que le mélange blanchisse et double de volume', ' pendant deux bonnes minutes']],
+    mix: ['Verse le chocolat fondu sur les œufs, ajoute la pincée de sel, puis incorpore la farine tamisée', [' sans trop travailler la pâte', ' à la maryse, délicatement']],
+    pour: ['Verse la pâte dans le moule', [' et lisse la surface', ', puis tapote légèrement pour chasser les bulles d’air']],
+    bake: ['Enfourne le gâteau', [' pour vingt-cinq minutes environ : le dessus doit être pris, mais le cœur encore tremblotant', ' sur la grille du milieu et surveille la cuisson']],
+    rest: ['Laisse tiédir le gâteau', [' dix minutes dans son moule avant de le démouler', ' sur une grille pour garder un dessus craquelé']]
   };
   const CAKE_EXTRAS = [
-    { ing: '50 g de noisettes concassées', step: ['Parsemez la surface de noisettes concassées', [' avant d’enfourner', ' pour apporter du croquant']], after: true },
-    { ing: 'Le zeste d’une orange non traitée', step: ['Ajoutez le zeste d’orange à la pâte', [' pour relever l’amertume du cacao', ' et mélangez une dernière fois']], after: false },
-    { ing: '1 cuillère à café de café soluble', step: ['Diluez le café soluble dans le chocolat fondu', [' pour intensifier le goût', ' avant de l’ajouter aux œufs']], after: false }
+    { ing: '50 g de noisettes concassées', step: ['Parsème la surface de noisettes concassées', [' avant d’enfourner', ' pour apporter du croquant']], after: true },
+    { ing: 'Le zeste d’une orange non traitée', step: ['Ajoute le zeste d’orange à la pâte', [' pour relever l’amertume du cacao', ' et mélange une dernière fois']], after: false },
+    { ing: '1 cuillère à café de café soluble', step: ['Dilue le café soluble dans le chocolat fondu', [' pour intensifier le goût', ' avant de l’ajouter aux œufs']], after: false }
   ];
   const CAKE_INTRO = [
     'Ce gâteau au chocolat fondant est un incontournable des goûters entre amis.',
-    'Le secret réside dans la qualité du chocolat : choisissez-le avec au moins 60 % de cacao.',
+    'Le secret réside dans la qualité du chocolat : choisis-le avec au moins 60 % de cacao.',
     'Le cœur doit rester légèrement coulant, tandis que les bords se craquellent à la cuisson.',
     'Rien de plus simple : une poignée d’ingrédients, un saladier et quinze minutes de préparation.',
     'Servi tiède avec une boule de glace à la vanille, il ravira les gourmands.',
     'Les enfants adorent lécher le saladier, c’est presque une tradition.',
     'Conservé sous cloche, il garde tout son moelleux pendant trois jours.',
-    'N’ouvrez pas le four trop tôt, au risque de voir le gâteau retomber.',
+    'N’ouvre pas le four trop tôt, au risque de voir le gâteau retomber.',
     'La vraie réussite tient à la cuisson : mieux vaut le sortir un peu trop tôt que trop tard.',
     'Un filet de crème anglaise fera de ce dessert un vrai moment de réconfort.',
     'Recette de famille transmise de génération en génération, elle ne déçoit jamais.',
     'Ici, pas de chichis : du bon chocolat, du beurre et un peu de patience.'
   ];
   const CAKE_TIPS = [
-    'utilisez des œufs à température ambiante',
-    'pesez les ingrédients avec précision',
-    'laissez reposer la pâte cinq minutes avant la cuisson',
-    'vérifiez la cuisson avec la pointe d’un couteau',
-    'remplacez le sucre blanc par du sucre de canne complet',
-    'faites fondre le chocolat à feu doux pour éviter qu’il ne brûle',
-    'tamisez la farine pour une pâte bien lisse'
+    'utilise des œufs à température ambiante',
+    'pèse les ingrédients avec précision',
+    'laisse reposer la pâte cinq minutes avant la cuisson',
+    'vérifie la cuisson avec la pointe d’un couteau',
+    'remplace le sucre blanc par du sucre de canne complet',
+    'fais fondre le chocolat à feu doux pour éviter qu’il ne brûle',
+    'tamise la farine pour une pâte bien lisse'
   ];
   const CAKE_MORE = [
-    ['Tamisez le cacao', [' pour éviter les grumeaux', ' directement au-dessus du saladier']],
-    ['Montez les blancs en neige ferme avec une pincée de sel', [', puis incorporez-les en deux fois', ' avant de les ajouter délicatement à la pâte']],
-    ['Beurrez et farinez soigneusement le moule', [' pour que le gâteau se démoule facilement', ' en veillant à bien couvrir les bords']],
-    ['Saupoudrez le gâteau de sucre glace', [' au moment de servir', ' à l’aide d’une petite passoire']],
-    ['Servez le gâteau', [' tiède, avec une boule de glace à la vanille', ' avec un filet de crème anglaise', ' accompagné d’un café bien serré']],
-    ['Coupez le chocolat en petits morceaux', [' pour qu’il fonde plus uniformément', ' avant de le déposer dans un bol']],
-    ['Laissez reposer la pâte quelques minutes', [' avant de la verser dans le moule', ' le temps de beurrer le moule']]
+    ['Tamise le cacao', [' pour éviter les grumeaux', ' directement au-dessus du saladier']],
+    ['Monte les blancs en neige ferme avec une pincée de sel', [', puis incorpore-les en deux fois', ' avant de les ajouter délicatement à la pâte']],
+    ['Beurre et farine soigneusement le moule', [' pour que le gâteau se démoule facilement', ' en veillant à bien couvrir les bords']],
+    ['Saupoudre le gâteau de sucre glace', [' au moment de servir', ' à l’aide d’une petite passoire']],
+    ['Sers le gâteau', [' tiède, avec une boule de glace à la vanille', ' avec un filet de crème anglaise', ' accompagné d’un café bien serré']],
+    ['Coupe le chocolat en petits morceaux', [' pour qu’il fonde plus uniformément', ' avant de le déposer dans un bol']],
+    ['Laisse reposer la pâte quelques minutes', [' avant de la verser dans le moule', ' le temps de beurrer le moule']]
   ];
   const cakeStep = (r, s) => s[0] + pick(r, s[1]) + '.';
   const cakeAny = r => {
@@ -114,7 +114,7 @@
   };
 
   const PIRATE = {
-    picks: ['Hissez les voiles, moussaillons, le vent se lève !', 'Le trésor repose sous la croix rouge, à trois pas du vieux chêne.', 'Mille sabords, la carte est incomplète !', 'Le perroquet du capitaine répète tout ce qu’il entend, même les secrets.', 'Une bouteille de rhum, un sabre et une boussole détraquée, voilà tout mon bagage.', 'Quand la brume tombe, le Hollandais volant n’est jamais bien loin.', 'Ce soir, on festoie à la taverne du Crabe Boiteux.', 'Le quartier-maître compte les pièces d’or pour la troisième fois.', 'Au loin, un pavillon noir se découpe sur l’horizon.', 'Les vagues cognent la coque comme si l’océan réclamait son dû.', 'Personne ne quitte le pont avant que le butin soit partagé équitablement.', 'Même les requins hésitent à approcher de notre navire.'],
+    picks: ['Hisse les voiles, moussaillons, le vent se lève !', 'Le trésor repose sous la croix rouge, à trois pas du vieux chêne.', 'Mille sabords, la carte est incomplète !', 'Le perroquet du capitaine répète tout ce qu’il entend, même les secrets.', 'Une bouteille de rhum, un sabre et une boussole détraquée, voilà tout mon bagage.', 'Quand la brume tombe, le Hollandais volant n’est jamais bien loin.', 'Ce soir, on festoie à la taverne du Crabe Boiteux.', 'Le quartier-maître compte les pièces d’or pour la troisième fois.', 'Au loin, un pavillon noir se découpe sur l’horizon.', 'Les vagues cognent la coque comme si l’océan réclamait son dû.', 'Personne ne quitte le pont avant que le butin soit partagé équitablement.', 'Même les requins hésitent à approcher de notre navire.'],
     cap: ['scrute l’horizon avec sa longue-vue', 'brandit son sabre sous la lune', 'consulte la carte au trésor une dernière fois', 'ordonne de lever l’ancre avant l’aube', 'éclate d’un rire tonitruant'],
     crew: ['chantent à tue-tête une vieille complainte', 'hissent la grand-voile en cadence', 'fouillent la cale à la recherche du rhum', 'montent la garde dans le nid-de-pie'],
     titles: ['L’île au trésor', 'La malédiction du Kraken', 'Le chant des sirènes', 'Cap sur l’inconnu', 'La taverne du Crabe Boiteux'],

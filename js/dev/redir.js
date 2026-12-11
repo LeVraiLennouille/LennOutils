@@ -6,7 +6,7 @@
 
   mk('redir', `<div class="stage-col">
     <div class="card"><div class="df-in-head"><label for="rd-in">Tableau des redirections</label><button type="button" class="btn btn-ghost" id="rd-ex">Exemple</button></div>
-      <textarea class="text-input df-ta" id="rd-in" rows="9" spellcheck="false" placeholder="Une par ligne : ancienne URL ; nouvelle URL&#10;(collez directement deux colonnes d’un tableur)"></textarea>
+      <textarea class="text-input df-ta" id="rd-in" rows="9" spellcheck="false" placeholder="Une par ligne : ancienne URL ; nouvelle URL&#10;(colle directement deux colonnes d’un tableur)"></textarea>
       <p class="hint">Séparateurs acceptés : tabulation, point‑virgule, espace ou virgule. Les lignes commençant par # sont ignorées.</p></div>
     <div class="card" id="rd-wcard" hidden><div class="df-in-head"><h3 class="lr-h">À vérifier</h3></div><ul class="rd-warn" id="rd-warn"></ul></div>
     <div class="card"><div class="df-in-head"><h3 class="lr-h" id="rd-title">Résultat</h3><span class="hint" id="rd-n"></span></div>
@@ -41,7 +41,7 @@
       rows.push([o, n]);
     });
     const olds = new Map(rows.map(r => [r[0], r[1]]));
-    rows.forEach(r => { if (olds.has(r[1])) warn.push(`Chaîne : ${r[0]} → ${r[1]} → ${olds.get(r[1])}. Pointez directement vers la destination finale.`); });
+    rows.forEach(r => { if (olds.has(r[1])) warn.push(`Chaîne : ${r[0]} → ${r[1]} → ${olds.get(r[1])}. Pointe directement vers la destination finale.`); });
     return { rows, warn };
   }
   function build(rows, f) {

@@ -56,7 +56,7 @@
     if (data.length > 7000) { data = await enc({ w: view, d: read(root, false) }); partial = true; }
     const url = location.origin + location.pathname + '?s=' + data + '#' + view;
     try { await navigator.clipboard.writeText(url); toast(partial ? 'Lien copié : seuls les réglages sont inclus (contenu trop long).' : 'Lien copié : il restitue cet outil dans le même état.'); }
-    catch (e) { prompt('Copiez ce lien :', url); }
+    catch (e) { prompt('Copie ce lien :', url); }
   }
 
   const SEND = {

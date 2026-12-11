@@ -21,7 +21,7 @@
   mk('svg', `<div class="stage-col">
     <div class="card fm-pane">
       <div class="df-in-head"><label for="sv-in">Code SVG d’origine</label><span class="df-in-tools"><span class="hint" id="sv-in-n"></span><button type="button" class="Ghost" id="sv-open">Ouvrir un fichier</button></span></div>
-      <textarea class="text-input df-ta fm-ta" id="sv-in" spellcheck="false" autocomplete="off" wrap="off" placeholder="Collez ici le code d’un fichier SVG, ou déposez un fichier .svg"></textarea>
+      <textarea class="text-input df-ta fm-ta" id="sv-in" spellcheck="false" autocomplete="off" wrap="off" placeholder="Colle ici le code d’un fichier SVG, ou dépose un fichier .svg"></textarea>
       <input type="file" id="sv-file" accept=".svg,image/svg+xml" hidden>
       <div class="qr-msg is-error" id="sv-err" hidden></div>
     </div>
@@ -46,7 +46,7 @@
         ${rng('sv-prec', 'Précision', 0, 6, 3, ' décimales')}
         ${tog('sv-paths', 'Minifier les tracés', true)}
         ${tog('sv-col', 'Raccourcir les couleurs', true)}
-        <p class="hint">Avec 3 décimales, la différence de rendu est invisible dans la quasi-totalité des cas. Vérifiez toujours l’aperçu après compression.</p>
+        <p class="hint">Avec 3 décimales, la différence de rendu est invisible dans la quasi-totalité des cas. Vérifie toujours l’aperçu après compression.</p>
       </div>
       <div class="card control-card"><h3>Actions</h3><div class="df-btns">
         <button type="button" class="btn btn-accent btn-block" id="sv-copy" disabled>Copier le SVG</button>
@@ -78,7 +78,7 @@
       let sum = 0;
       for (let i = 0; i < pa.length; i++) sum += Math.abs(pa[i] - pb[i]);
       const pct = (sum / pa.length / 255) * 100;
-      msg = pct < 0.05 ? 'Rendu identique à l’œil nu' : pct < 0.5 ? 'Écart de rendu minime (' + pct.toFixed(2).replace('.', ',') + ' %)' : 'Écart de rendu de ' + pct.toFixed(1).replace('.', ',') + ' % : augmentez la précision ou vérifiez l’aperçu';
+      msg = pct < 0.05 ? 'Rendu identique à l’œil nu' : pct < 0.5 ? 'Écart de rendu minime (' + pct.toFixed(2).replace('.', ',') + ' %)' : 'Écart de rendu de ' + pct.toFixed(1).replace('.', ',') + ' % : augmente la précision ou vérifie l’aperçu';
       if (mytoken === token) $('#sv-diff', host).className = 'df-pill sv-diff' + (pct >= 0.5 ? ' is-warn' : '');
     } catch (e) { msg = 'Comparaison visuelle indisponible pour ce fichier'; }
     if (mytoken === token && $('#sv-diff', host)) $('#sv-diff', host).textContent = msg;

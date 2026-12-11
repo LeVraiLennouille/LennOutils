@@ -77,7 +77,7 @@
       return new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Ce fichier ne peut pas être décodé par votre navigateur."));
+        img.onerror = () => reject(new Error("Ce fichier ne peut pas être décodé par ton navigateur."));
         img.src = url;
       });
     },
@@ -767,7 +767,7 @@ const $=(s,r=document)=>r.querySelector(s),E=h=>{const t=document.createElement(
 const fz=Utils.bytesToSize,clamp=Utils.clamp,base=f=>f.name.replace(/\.[^.]+$/,''),U8=async f=>new Uint8Array(await f.arrayBuffer());
 const CDN='https://cdn.jsdelivr.net/npm/',WK=CDN+'pdfjs-dist@3.11.174/build/pdf.worker.min.js';
 const L={pdflib:[CDN+'pdf-lib@1.17.1/dist/pdf-lib.min.js','PDFLib'],pdfjs:[CDN+'pdfjs-dist@3.11.174/build/pdf.min.js','pdfjsLib'],zip:[CDN+'jszip@3.10.1/dist/jszip.min.js','JSZip'],mam:[CDN+'mammoth@1.6.0/mammoth.browser.min.js','mammoth'],xl:[CDN+'xlsx@0.18.5/dist/xlsx.full.min.js','XLSX'],ocr:[CDN+'tesseract.js@5.1.1/dist/tesseract.min.js','Tesseract'],h2c:[CDN+'html2canvas@1.4.1/dist/html2canvas.min.js','html2canvas'],jspdf:[CDN+'jspdf@2.5.1/dist/jspdf.umd.min.js','jspdf'],pptx:[CDN+'pptxgenjs@3.12.0/dist/pptxgen.bundle.js','PptxGenJS']};
-const LP={},lib=k=>LP[k]||(LP[k]=new Promise((ok,ko)=>{const[u,g]=L[k];if(window[g])return ok(window[g]);const s=document.createElement('script');s.src=u;s.onload=async()=>{try{if(k=='pdfjs')pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([await(await fetch(WK)).text()],{type:'text/javascript'}));ok(window[g])}catch(e){delete LP[k];ko(Error('Bibliothèque « '+k+' » indisponible : vérifiez votre connexion.'))}};s.onerror=()=>{delete LP[k];ko(Error('Bibliothèque « '+k+' » indisponible : vérifiez votre connexion.'))};document.head.append(s)}));
+const LP={},lib=k=>LP[k]||(LP[k]=new Promise((ok,ko)=>{const[u,g]=L[k];if(window[g])return ok(window[g]);const s=document.createElement('script');s.src=u;s.onload=async()=>{try{if(k=='pdfjs')pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([await(await fetch(WK)).text()],{type:'text/javascript'}));ok(window[g])}catch(e){delete LP[k];ko(Error('Bibliothèque « '+k+' » indisponible : vérifie ta connexion.'))}};s.onerror=()=>{delete LP[k];ko(Error('Bibliothèque « '+k+' » indisponible : vérifie ta connexion.'))};document.head.append(s)}));
 const ld=async f=>{const{PDFDocument:D}=await lib('pdflib');try{return await D.load(await U8(f),{updateMetadata:false})}catch(e){throw Error(/encrypt/i.test(e.message)?`« ${f.name} » est protégé : passe d’abord par « Déverrouiller PDF ».`:`« ${f.name} » est illisible ou abîmé : essaie « Réparer PDF ».`)}};
 const js=async(f,pw)=>{await lib('pdfjs');try{return await pdfjsLib.getDocument({data:await U8(f),password:pw}).promise}catch(e){throw Error(e.name=='PasswordException'?'Ce PDF demande un mot de passe (absent ou incorrect).':`« ${f.name} » est illisible : essaie « Réparer PDF ».`)}};
 const cvs=async(d,n,s)=>{const pg=await d.getPage(n),v=pg.getViewport({scale:s}),c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;return c};
@@ -780,6 +780,6 @@ const asPdf=async(pp,txt=1)=>{const{PDFDocument:D,StandardFonts:S}=PDFLib,o=awai
 const img=async f=>{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k|0;c.height=b.height*k|0;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c};
 const num=s=>/^-?\d+([.,]\d+)?$/.test(s.trim())?+s.replace(',','.'):s;
 const ZK=['TA','TB'];
-const ZN='Dessinez un rectangle sur l’aperçu pour choisir la zone.';
+const ZN='Dessine un rectangle sur l’aperçu pour choisir la zone.';
 Object.assign(PDFK,{$,E,esc,fz,base,U8,clamp,CDN,WK,L,LP,lib,ld,js,cvs,rg,pg,out,A4,geo,safe,ras,asPdf,img,num,ZK,ZN});
 })();

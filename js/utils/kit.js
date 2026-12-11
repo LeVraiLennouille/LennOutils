@@ -41,7 +41,7 @@
   function copy(t, label) {
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
       () => toast((label || 'Copié') + (label ? '' : ' : ' + (t.length > 36 ? t.slice(0, 36) + '…' : t))),
-      () => toast('Copie impossible : sélectionnez le texte à la main.')
+      () => toast('Copie impossible : sélectionne le texte à la main.')
     );
   }
 
@@ -142,13 +142,13 @@
   const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
   const TL = [
-    ['qr', 'QR code', 'Créer <em>un QR code</em>', 'Texte, lien, Wi‑Fi, e‑mail ou carte de visite : choisissez les couleurs et le style des modules, ajoutez votre logo, puis exportez en PNG ou en SVG.', 'Texte, lien, Wi‑Fi, e‑mail ou vCard, avec couleurs, logo et export PNG ou SVG.'],
-    ['diff', 'Comparateur', 'Comparer <em>deux versions</em>', 'Collez deux versions d’un fichier HTML, CSS, JS, JSON ou de n’importe quel texte : les lignes et les mots modifiés sont surlignés.', 'Différences ligne par ligne et mot par mot, côte à côte ou unifiées, avec export en patch.'],
-    ['format', 'Formateur', 'Formater <em>ou minifier du code</em>', 'JSON, CSS et JavaScript : une mise en forme lisible ou une version compacte, avec les erreurs de syntaxe localisées.', 'Indentation propre ou version compacte de vos JSON, CSS et JS, avec le gain de poids.'],
-    ['lorem', 'Texte factice', 'Générer <em>du texte factice</em>', 'Cinq paragraphes avec leurs titres, prêts à copier pour vos maquettes : le classique « Lorem ipsum », une recette de gâteau au chocolat ou un récit de pirates.', 'Lorem ipsum classique, recette de gâteau au chocolat ou récit de pirates, en cinq paragraphes titrés.'],
+    ['qr', 'QR code', 'Créer <em>un QR code</em>', 'Texte, lien, Wi‑Fi, e‑mail ou carte de visite : choisis les couleurs et le style des modules, ajoute ton logo, puis exporte en PNG ou en SVG.', 'Texte, lien, Wi‑Fi, e‑mail ou vCard, avec couleurs, logo et export PNG ou SVG.'],
+    ['diff', 'Comparateur', 'Comparer <em>deux versions</em>', 'Colle deux versions d’un fichier HTML, CSS, JS, JSON ou de n’importe quel texte : les lignes et les mots modifiés sont surlignés.', 'Différences ligne par ligne et mot par mot, côte à côte ou unifiées, avec export en patch.'],
+    ['format', 'Formateur', 'Formater <em>ou minifier du code</em>', 'JSON, CSS et JavaScript : une mise en forme lisible ou une version compacte, avec les erreurs de syntaxe localisées.', 'Indentation propre ou version compacte de tes JSON, CSS et JS, avec le gain de poids.'],
+    ['lorem', 'Texte factice', 'Générer <em>du texte factice</em>', 'Cinq paragraphes avec leurs titres, prêts à copier pour tes maquettes : le classique « Lorem ipsum », une recette de gâteau au chocolat ou un récit de pirates.', 'Lorem ipsum classique, recette de gâteau au chocolat ou récit de pirates, en cinq paragraphes titrés.'],
     ['count', 'Compteur de texte', 'Compter <em>et mesurer la lisibilité</em>', 'Mots, caractères, phrases, temps de lecture et score de lisibilité adapté au français, avec les limites courantes (titre SEO, meta description, SMS, X).', 'Mots, caractères, temps de lecture et score de lisibilité en français, avec les limites SEO et réseaux.'],
-    ['signature', 'Signature d’e‑mail', 'Créer <em>une signature d’e‑mail</em>', 'Renseignez vos coordonnées, choisissez la mise en page et la couleur : le HTML en tableaux et styles en ligne s’affiche correctement dans Gmail, Outlook et Apple Mail.', 'Signature HTML compatible Gmail, Outlook et Apple Mail, à copier ou à télécharger.'],
-    ['legal', 'Mentions légales', 'Générer <em>mentions légales et confidentialité</em>', 'Mentions légales et politique de confidentialité rédigées d’après vos informations, à relire et à faire valider avant publication.', 'Mentions légales et politique de confidentialité en français, à faire valider.']
+    ['signature', 'Signature d’e‑mail', 'Créer <em>une signature d’e‑mail</em>', 'Renseigne tes coordonnées, choisis la mise en page et la couleur : le HTML en tableaux et styles en ligne s’affiche correctement dans Gmail, Outlook et Apple Mail.', 'Signature HTML compatible Gmail, Outlook et Apple Mail, à copier ou à télécharger.'],
+    ['legal', 'Mentions légales', 'Générer <em>mentions légales et confidentialité</em>', 'Mentions légales et politique de confidentialité rédigées d’après tes informations, à relire et à faire valider avant publication.', 'Mentions légales et politique de confidentialité en français, à faire valider.']
   ];
 
   const mk = (k, body) => {

@@ -24,7 +24,7 @@
       if (c === '\n') { endRow(); i++; continue; }
       cell += c; started = true; i++;
     }
-    if (q) throw new Error('Guillemet ouvrant sans guillemet fermant : vérifiez les champs entre guillemets.');
+    if (q) throw new Error('Guillemet ouvrant sans guillemet fermant : vérifie les champs entre guillemets.');
     if (cell !== '' || row.length) endRow();
     while (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
     return { rows, delimiter: delim };

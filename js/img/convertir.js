@@ -106,7 +106,7 @@
           const blob = await Utils.canvasToBlob(sourceCanvas, mime, quality);
           if (blob.type !== mime) {
             this.els.notice.style.display = 'flex';
-            this.els.notice.textContent = "Votre navigateur ne prend pas en charge l'export " + Utils.labelFor(targetFormat) + " : image renvoyée en " + Utils.labelFor(Utils.extForMime(blob.type)) + " à la place.";
+            this.els.notice.textContent = "Ton navigateur ne prend pas en charge l'export " + Utils.labelFor(targetFormat) + " : image renvoyée en " + Utils.labelFor(Utils.extForMime(blob.type)) + " à la place.";
           }
           this._resultBlob = blob;
           this._resultExt = Utils.extForMime(blob.type);

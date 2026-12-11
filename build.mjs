@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url)), DIST = path.join(ROOT, 'dist'), SITE = 'https://outils.lennouille.fr';
+const ROOT = path.dirname(fileURLToPath(import.meta.url)), DIST = path.join(ROOT, 'dist'), SITE = 'https://labo.lennouille.fr';
 const SKIP = new Set(['node_modules', 'dist', 'tests', 'scripts', '.git', 'build.mjs', 'package.json', 'package-lock.json', 'README.md']);
 const PAGES = [['img.html', 'image', 'img'], ['colors.html', 'couleur', 'color'], ['pdf.html', 'pdf', 'pdf'], ['utils.html', '', 'utils'], ['web.html', '', 'web'], ['dev.html', '', 'dev']];
 const NAMES = { qr: 'qr-code', diff: 'comparateur', format: 'formateur', lorem: 'texte-factice', count: 'compteur', signature: 'signature-email', legal: 'mentions-legales', echelle: 'echelle-typo', clamp: 'px-rem-clamp', seo: 'apercu-seo', grille: 'grille-css', svg: 'optimiseur-svg', banc: 'banc-typo', csv: 'csv-json', redir: 'redirections-301', mdp: 'mots-de-passe', encode: 'encodeurs' };
@@ -43,7 +43,7 @@ function toolsOf([file, , dir]) {
     const desc = t ? strip(t[3]) : strip((html.match(new RegExp('id="view-' + id + '"[\\s\\S]*?<p class="MainDesc">([\\s\\S]*?)</p>')) || [])[1] || '');
     const name = t ? t[1] : rail[id] || id;
     const title = T[id] || name + ' — Laboratoire';
-    return { id, name, title, desc: desc || `${name} : outil gratuit, dans votre navigateur.` };
+    return { id, name, title, desc: desc || `${name} : outil gratuit, dans ton navigateur.` };
   });
 }
 
@@ -91,6 +91,8 @@ function variant(page, tool, html) {
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(title)}"`)
       .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`)
       .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${esc(title)}"`)
+      .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${esc(title)}"`)
+      .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${esc(desc)}"`)
       .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const o = JSON.parse(j); o.url = url; o.name = 'LennLabo — ' + tool.name; o.description = desc; return a + JSON.stringify(o) + c; } catch (e) { return m; } });
   }
   const boot = `<meta name="clean-urls" content="1">\n  <script>window.__PAGE=${JSON.stringify(page.file)};window.__HOME=${JSON.stringify('/' + page.file)};${tool ? `window.__TOOL=${JSON.stringify(tool.id)};` : ''}window.__ROUTES=${JSON.stringify(R)};</script>\n  `;

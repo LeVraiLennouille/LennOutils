@@ -38,7 +38,7 @@
       <div class="card control-card"><h3>Version fluide</h3>
         ${tog('ty-fluid', 'Échelle fluide avec clamp()', false)}
         <div id="ty-fl" hidden>
-          <p class="hint">Les tailles ci-dessus s’appliquent aux petits écrans. Définissez celles des grands écrans :</p>
+          <p class="hint">Les tailles ci-dessus s’appliquent aux petits écrans. Définis celles des grands écrans :</p>
           <div class="field"><label for="ty-base2">Taille de base grand écran (px)</label><input type="number" id="ty-base2" min="8" max="48" step="0.5" value="18"></div>
           <div class="field"><label for="ty-ratio2">Ratio grand écran</label><select id="ty-ratio2">${RATIOS.map(r => `<option value="${r[0]}"${r[0] === S.ratio2 ? ' selected' : ''}>${r[1]}</option>`).join('')}</select></div>
           <div class="field"><label for="ty-vmin">Largeur d’écran minimale (px)</label><input type="number" id="ty-vmin" min="200" max="1200" step="10" value="320"></div>
@@ -126,7 +126,7 @@
     </div></div>
     <div class="controls-col"><div class="card control-card"><h3>Comment ça marche</h3>
       <p class="hint">La valeur évolue de façon linéaire entre les deux largeurs d’écran, puis reste bloquée aux extrêmes. Utiliser des rem dans la partie souple permet au zoom du navigateur de continuer à fonctionner.</p>
-      <p class="hint">Astuce : évitez un maximum supérieur à 2,5 fois le minimum pour du texte, sinon le zoom à 200 % peut devenir insuffisant (critère WCAG 1.4.4).</p></div></div>`);
+      <p class="hint">Astuce : évite un maximum supérieur à 2,5 fois le minimum pour du texte, sinon le zoom à 200 % peut devenir insuffisant (critère WCAG 1.4.4).</p></div></div>`);
 
   const host = $('#view-clamp');
   const val = id => parseFloat($('#' + id, host).value);
@@ -146,7 +146,7 @@
     $('#cl-vw-v', host).textContent = S.vw + ' px';
     if (!ok) {
       msg.hidden = false; msg.className = 'qr-msg is-error';
-      msg.textContent = S.vMax <= S.vMin ? 'La largeur maximale doit être supérieure à la largeur minimale.' : 'Renseignez des valeurs numériques positives.';
+      msg.textContent = S.vMax <= S.vMin ? 'La largeur maximale doit être supérieure à la largeur minimale.' : 'Renseigne des valeurs numériques positives.';
       out.textContent = '';
       return;
     }

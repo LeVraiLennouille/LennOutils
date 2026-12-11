@@ -113,7 +113,7 @@
     },
     async copy() {
       try { await navigator.clipboard.writeText(this.els.code.textContent); Utils.toast('Code copié.'); }
-      catch (e) { Utils.toast('Copie impossible : sélectionnez le code à la main.'); }
+      catch (e) { Utils.toast('Copie impossible : sélectionne le code à la main.'); }
     },
     async download() {
       if (!this.state.data) return;

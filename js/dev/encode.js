@@ -10,9 +10,9 @@
       ${seg('en-mode', MODES, 'b64')}
       <div class="field" id="en-dir-f"><label>Sens</label>${seg('en-dir', [['enc', 'Encoder'], ['dec', 'Décoder']], 'enc')}</div>
       <div class="field"><div class="df-in-head"><label for="en-in" id="en-in-l">Texte</label><span class="df-in-tools"><span class="hint" id="en-in-n"></span><button type="button" class="Ghost" id="en-file-b">Utiliser un fichier</button></span></div>
-        <textarea class="text-input df-ta en-ta" id="en-in" spellcheck="false" wrap="soft" placeholder="Saisissez ou collez ici"></textarea><input type="file" id="en-file" hidden></div>
+        <textarea class="text-input df-ta en-ta" id="en-in" spellcheck="false" wrap="soft" placeholder="Saisis ou colle ici"></textarea><input type="file" id="en-file" hidden></div>
       <div class="qr-msg is-error" id="en-err" hidden></div>
-      <div class="field" id="en-secret-f" hidden><label for="en-secret">Secret HMAC (pour vérifier une signature HS256, HS384 ou HS512)</label><input type="text" id="en-secret" spellcheck="false" autocomplete="off" placeholder="Votre secret"></div>
+      <div class="field" id="en-secret-f" hidden><label for="en-secret">Secret HMAC (pour vérifier une signature HS256, HS384 ou HS512)</label><input type="text" id="en-secret" spellcheck="false" autocomplete="off" placeholder="Ton secret"></div>
     </div>
     <div class="card en-card" id="en-res-card"><div class="df-in-head"><h3 class="lr-h" id="en-res-t">Résultat</h3><button type="button" class="btn btn-ghost" id="en-copy">Copier</button></div><div id="en-res"></div></div></div>
     <div class="controls-col">
@@ -21,7 +21,7 @@
         <button type="button" class="btn btn-ghost btn-block" id="en-swap">Utiliser le résultat comme entrée</button>
         <button type="button" class="btn btn-ghost btn-block" id="en-sample">Charger un exemple</button>
         <button type="button" class="btn btn-ghost btn-block" id="en-clear">Tout effacer</button></div></div>
-      <div class="card control-card"><h3>Confidentialité</h3><p class="hint">Tout est calculé dans votre navigateur. Rien n’est envoyé, y compris vos jetons et vos secrets.</p></div></div>`);
+      <div class="card control-card"><h3>Confidentialité</h3><p class="hint">Tout est calculé dans ton navigateur. Rien n’est envoyé, y compris tes jetons et tes secrets.</p></div></div>`);
 
   const host = $('#view-encode');
   const IN = $('#en-in', host), ERR = $('#en-err', host), RES = $('#en-res', host);
@@ -40,7 +40,7 @@
     if (m === 'url') return `<div class="field"><label for="en-umode">Type d’encodage</label><select id="en-umode"><option value="comp">Composant (encodeURIComponent)</option><option value="full">Adresse complète (encodeURI)</option></select></div>` + tog('en-plus', 'Décoder + comme un espace (formulaires)', false);
     if (m === 'html') return tog('en-ascii', 'Encoder aussi les caractères non ASCII', false);
     if (m === 'hash') return tog('en-upper', 'Majuscules', false);
-    return '<p class="hint">La signature n’est vérifiable ici que pour les algorithmes HS256, HS384 et HS512. Ne faites jamais confiance à un jeton sans vérification côté serveur.</p>';
+    return '<p class="hint">La signature n’est vérifiable ici que pour les algorithmes HS256, HS384 et HS512. Ne fais jamais confiance à un jeton sans vérification côté serveur.</p>';
   }
 
   function setMode(m) {
@@ -112,12 +112,12 @@
         if (my !== token) return;
         const hs = res.map((b, i) => [algos[i][0], up ? hex(b).toUpperCase() : hex(b)]);
         outText = hs.map(h => h[0] + ': ' + h[1]).join('\n');
-        RES.innerHTML = hs.map(h => `<div class="en-hash"><span>${h[0]}</span><code>${h[1]}</code><button type="button" class="Ghost" data-h="${h[1]}">Copier</button></div>`).join('') + `<div class="field"><label for="en-cmp">Comparer avec une empreinte connue</label><input type="text" id="en-cmp" spellcheck="false" autocomplete="off" placeholder="Collez l’empreinte attendue"><p class="hint" id="en-cmp-r"></p></div><p class="hint">MD5 n’est pas proposé : il n’existe pas dans le navigateur et n’est plus sûr pour la sécurité.</p>`;
+        RES.innerHTML = hs.map(h => `<div class="en-hash"><span>${h[0]}</span><code>${h[1]}</code><button type="button" class="Ghost" data-h="${h[1]}">Copier</button></div>`).join('') + `<div class="field"><label for="en-cmp">Comparer avec une empreinte connue</label><input type="text" id="en-cmp" spellcheck="false" autocomplete="off" placeholder="Colle l’empreinte attendue"><p class="hint" id="en-cmp-r"></p></div><p class="hint">MD5 n’est pas proposé : il n’existe pas dans le navigateur et n’est plus sûr pour la sécurité.</p>`;
         const cmp = $('#en-cmp', host);
         cmp.addEventListener('input', () => { const v = cmp.value.trim().toLowerCase(); const hit = hs.find(h => h[1].toLowerCase() === v); $('#en-cmp-r', host).textContent = !v ? '' : hit ? '✓ Identique à ' + hit[0] : '✗ Aucune empreinte ne correspond'; });
       } else {
         const t = txt.trim();
-        if (!t) { RES.innerHTML = '<p class="hint">Collez un jeton JWT (trois parties séparées par des points).</p>'; return; }
+        if (!t) { RES.innerHTML = '<p class="hint">Colle un jeton JWT (trois parties séparées par des points).</p>'; return; }
         const parts = t.split('.');
         if (parts.length !== 3) throw new Error('Un JWT contient trois parties séparées par des points : en-tête, contenu et signature.');
         const j = p => { try { return JSON.parse(dec.decode(fromB64(b64url(p)))); } catch (e) { throw new Error('Partie illisible : ce n’est pas du Base64url contenant du JSON.'); } };
@@ -133,7 +133,7 @@
         });
         let sig = '<span class="hint">Signature non vérifiée.</span>';
         const alg = header.alg;
-        if (alg === 'none') sig = '<b class="en-bad">Algorithme « none » : le jeton n’est pas signé, ne lui faites pas confiance.</b>';
+        if (alg === 'none') sig = '<b class="en-bad">Algorithme « none » : le jeton n’est pas signé, ne lui fais pas confiance.</b>';
         else if (/^HS(256|384|512)$/.test(alg || '')) {
           const secret = $('#en-secret', host).value;
           if (secret) {
@@ -143,7 +143,7 @@
             mac.forEach(b => { ok += String.fromCharCode(b); });
             const expected = btoa(ok).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
             sig = expected === parts[2] ? '<b class="en-ok">Signature valide avec ce secret</b>' : '<b class="en-bad">Signature invalide avec ce secret</b>';
-          } else sig = '<span class="hint">Saisissez le secret pour vérifier la signature ' + esc(alg) + '.</span>';
+          } else sig = '<span class="hint">Saisis le secret pour vérifier la signature ' + esc(alg) + '.</span>';
         } else sig = '<span class="hint">Algorithme ' + esc(String(alg)) + ' : vérification impossible ici (clé publique requise).</span>';
         if (my !== token) return;
         outText = JSON.stringify({ header, payload }, null, 2);

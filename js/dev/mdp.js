@@ -33,7 +33,7 @@
       <ul class="mp-list" id="mp-list"></ul><div class="qr-msg is-error" id="mp-err" hidden></div></div></div>
     <div class="controls-col"><div class="card control-card"><h3>Type</h3>${seg('mp-mode', [['pw', 'Mot de passe'], ['ph', 'Phrase de passe'], ['uuid', 'UUID'], ['nano', 'nanoid']], 'pw')}</div>
     <div class="card control-card" data-p="pw"><h3>Mot de passe</h3>${rng('mp-len', 'Longueur', 8, 64, 20)}${tog('mp-lo', 'Minuscules', true)}${tog('mp-up', 'Majuscules', true)}${tog('mp-di', 'Chiffres', true)}${tog('mp-sy', 'Symboles', true)}${tog('mp-am', 'Exclure les caractères ambigus (Il1O0)', false)}</div>
-    <div class="card control-card" data-p="ph" hidden><h3>Phrase de passe</h3>${rng('mp-wn', 'Nombre de mots', 3, 12, 8)}<div class="field"><label>Séparateur</label>${seg('mp-sep', [['-', 'Tiret'], ['.', 'Point'], [' ', 'Espace'], ['', 'Aucun']], '-')}</div>${tog('mp-cap', 'Majuscule à chaque mot', false)}${tog('mp-num', 'Ajouter un nombre', false)}<p class="hint">Liste de ${WORDS.length} mots : visez 56 bits ou plus (8 mots).</p></div>
+    <div class="card control-card" data-p="ph" hidden><h3>Phrase de passe</h3>${rng('mp-wn', 'Nombre de mots', 3, 12, 8)}<div class="field"><label>Séparateur</label>${seg('mp-sep', [['-', 'Tiret'], ['.', 'Point'], [' ', 'Espace'], ['', 'Aucun']], '-')}</div>${tog('mp-cap', 'Majuscule à chaque mot', false)}${tog('mp-num', 'Ajouter un nombre', false)}<p class="hint">Liste de ${WORDS.length} mots : vise 56 bits ou plus (8 mots).</p></div>
     <div class="card control-card" data-p="uuid" hidden><h3>UUID</h3>${seg('mp-uv', [['4', 'v4 (aléatoire)'], ['7', 'v7 (triable)']], '4')}</div>
     <div class="card control-card" data-p="nano" hidden><h3>nanoid</h3>${rng('mp-nl', 'Longueur', 6, 64, 21)}<div class="field"><label for="mp-alpha">Alphabet</label><input type="text" id="mp-alpha" value="${NANO}" spellcheck="false" autocomplete="off"></div></div>
     <div class="card control-card"><h3>Quantité</h3>${rng('mp-n', 'Nombre de résultats', 1, 20, 5)}<div class="df-btns"><button type="button" class="btn btn-ghost btn-block" id="mp-regen">Régénérer</button><button type="button" class="btn btn-ghost btn-block" id="mp-all">Tout copier</button></div></div></div>`);
@@ -47,7 +47,7 @@
     try {
       if (mode === 'pw') {
         const sets = ['lo', 'up', 'di', 'sy'].filter(k => on('mp-' + k)).map(k => [...SETS[k]].filter(c => !(on('mp-am') && AMB.includes(c))));
-        if (!sets.length) throw new Error('Cochez au moins un type de caractère.');
+        if (!sets.length) throw new Error('Coche au moins un type de caractère.');
         const len = Math.max(val('mp-len'), sets.length), all = sets.flat();
         for (let i = 0; i < n; i++) cur.push(shuffle([...sets.map(pick), ...Array.from({ length: len - sets.length }, () => pick(all))]).join(''));
         bits = len * Math.log2(all.length);

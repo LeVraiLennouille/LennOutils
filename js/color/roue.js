@@ -2,7 +2,7 @@
   'use strict';
   const { $, $$, cl, R, lin, gam, toHex, hsl, fromHsl, hsv, fromHsv, cmyk, fromCmyk, oklab, fromOklab, oklch, fromOklch, ratio, dE, ink, parse, FMT, B, setBase, pub, getLast, css, copy, sw, swRow, cf, rng, bindRng, dz, seg, bindSeg, load, IC, svg, TL, mk, MX, mat, sim, TY } = Colors;
     const H = { analogue: ['Analogues', [-30, 0, 30]], complementaire: ['Complémentaires', [0, 180]], double: ['Double complémentaire partagée', [0, 30, 180, 210]], rectangle: ['Rectangle', [0, 60, 180, 240]], partagee: ['Complémentaire partagée', [0, 150, 210]], tetradique: ['Tétradique (carré)', [0, 90, 180, 270]], triadique: ['Triadique', [0, 120, 240]] };
-    mk('roue', `<div class="stage-col"><div class="card wh-card"><canvas id="wh" width="360" height="360" aria-label="Roue chromatique : glissez pour choisir la teinte et la saturation, l’anneau règle la luminosité"></canvas></div><h3 class="sec">Toutes les harmonies</h3><div class="wh-all" id="wh-all"></div></div>
+    mk('roue', `<div class="stage-col"><div class="card wh-card"><canvas id="wh" width="360" height="360" aria-label="Roue chromatique : glisse pour choisir la teinte et la saturation, l’anneau règle la luminosité"></canvas></div><h3 class="sec">Toutes les harmonies</h3><div class="wh-all" id="wh-all"></div></div>
       <div class="controls-col"><div class="card control-card"><h3>Couleur</h3><div data-cf></div>
       <div class="field"><label for="wh-h">Harmonie</label><select id="wh-h">${Object.keys(H).map(k => `<option value="${k}">${H[k][0]}</option>`).join('')}</select></div>
       <div class="wh-stack" id="wh-stack"></div>

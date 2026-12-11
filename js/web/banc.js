@@ -8,7 +8,7 @@
     mono: ['Mono', 'ui-monospace, Menlo, Consolas, monospace'],
     syne: ['Syne', 'Syne, system-ui, sans-serif']
   };
-  const SAMPLE = 'La typographie est la voix silencieuse d’une page. Une taille trop petite fatigue l’œil, un interligne trop serré rend les lignes difficiles à suivre, et une colonne trop large oblige le lecteur à chercher le début de la ligne suivante. Réglez les curseurs, observez le nombre de caractères par ligne et trouvez l’équilibre qui rend votre texte agréable à lire, sur mobile comme sur grand écran.';
+  const SAMPLE = 'La typographie est la voix silencieuse d’une page. Une taille trop petite fatigue l’œil, un interligne trop serré rend les lignes difficiles à suivre, et une colonne trop large oblige le lecteur à chercher le début de la ligne suivante. Règle les curseurs, observe le nombre de caractères par ligne et trouve l’équilibre qui rend ton texte agréable à lire, sur mobile comme sur grand écran.';
 
   mk('banc', `<div class="stage-col">
     <div class="card"><div class="df-in-head"><h3 class="lr-h">Aperçu</h3><span class="hint" id="bc-info"></span></div>
@@ -50,7 +50,7 @@
     const cpl = full.length ? Math.round(full.reduce((a, b) => a + b, 0) / full.length) : 0;
     const v = cpl < 45 ? ['short', 'Ligne courte (' + cpl + ' caractères) : lecture hachée, idéale pour une colonne étroite ou un texte court.']
       : cpl <= 75 ? ['ok', 'Longueur idéale : ' + cpl + ' caractères par ligne (cible 45 à 75).']
-        : ['long', 'Ligne trop longue (' + cpl + ' caractères) : l’œil perd le fil, réduisez la largeur ou augmentez la taille.'];
+        : ['long', 'Ligne trop longue (' + cpl + ' caractères) : l’œil perd le fil, réduis la largeur ou augmente la taille.'];
     $('#bc-info', host).textContent = cpl + ' car./ligne · ' + ls.length + (ls.length > 1 ? ' lignes' : ' ligne');
     const vd = $('#bc-verdict', host);
     vd.textContent = v[1]; vd.dataset.s = v[0];

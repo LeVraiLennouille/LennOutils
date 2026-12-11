@@ -87,7 +87,7 @@
             ctx.putImageData(imgData, 0, 0);
           }
           const blob = await Utils.canvasToBlob(canvas, mime, quality);
-          if (blob.type !== mime) throw new Error("Votre navigateur ne peut pas ré-encoder ce format ici.");
+          if (blob.type !== mime) throw new Error("Ton navigateur ne peut pas ré-encoder ce format ici.");
           this._resultBlob = blob;
           this._resultExt = Utils.extFor(data.format);
         }

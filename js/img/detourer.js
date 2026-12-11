@@ -55,8 +55,8 @@
           this.state.mode = btn.dataset.mode;
           this.els.statMode.textContent = this.state.mode === 'auto' ? 'Auto' : 'Points manuels';
           this.els.modeHint.textContent = this.state.mode === 'auto' ?
-            "Détecte le fond depuis les bords de l'image. Ajustez, puis relâchez le curseur." :
-            "Cliquez sur une zone de fond dans l'aperçu pour la retirer à partir de ce point.";
+            "Détecte le fond depuis les bords de l'image. Ajuste, puis relâche le curseur." :
+            "Clique sur une zone de fond dans l'aperçu pour la retirer à partir de ce point.";
         });
       });
       this.els.toleranceSlider.addEventListener('input', () => {

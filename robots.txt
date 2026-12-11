@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://outils.lennouille.fr/sitemap.xml
+Sitemap: https://labo.lennouille.fr/sitemap.xml

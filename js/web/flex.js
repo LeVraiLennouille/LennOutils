@@ -16,7 +16,7 @@
   ];
 
   mk('flex', `<div class="stage-col">
-    <div class="card gr-card"><div class="df-in-head"><h3 class="lr-h">Aperçu du conteneur</h3><span class="hint">Cliquez sur un élément pour modifier ses propriétés</span></div>
+    <div class="card gr-card"><div class="df-in-head"><h3 class="lr-h">Aperçu du conteneur</h3><span class="hint">Clique sur un élément pour modifier ses propriétés</span></div>
       <div class="fx-stage"><div class="fx-box" id="fx-box"></div></div>
       <div class="fx-chips" id="fx-chips"></div></div>
     <div class="card gr-card"><div class="df-in-head"><h3 class="lr-h" id="fx-sel-t">Élément sélectionné</h3><div class="df-in-tools"><button type="button" class="btn btn-ghost" id="fx-add">Ajouter</button><button type="button" class="btn btn-ghost" id="fx-del">Supprimer</button></div></div>

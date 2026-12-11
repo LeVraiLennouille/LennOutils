@@ -31,7 +31,7 @@
         ${colorField('qr-fg', 'Couleur des modules', '#000000')}
         ${colorField('qr-bg', 'Couleur du fond', '#ffffff')}
         ${tog('qr-tr', 'Fond transparent', false)}
-        <div class="field"><label>Style des modules</label>${seg('qr-style', [['square', 'Carré'], ['rounded', 'Arrondi'], ['dots', 'Points']], 'square')}<p class="hint">Testez toujours le QR code avec un téléphone avant de l’imprimer, surtout avec un style arrondi, des points ou un logo.</p></div>
+        <div class="field"><label>Style des modules</label>${seg('qr-style', [['square', 'Carré'], ['rounded', 'Arrondi'], ['dots', 'Points']], 'square')}<p class="hint">Teste toujours le QR code avec un téléphone avant de l’imprimer, surtout avec un style arrondi, des points ou un logo.</p></div>
         ${rng('qr-margin', 'Marge', 0, 10, 4, ' modules')}
         <div class="field"><label>Correction d’erreur</label>${seg('qr-ecl', [['L', 'L'], ['M', 'M'], ['Q', 'Q'], ['H', 'H']], 'M')}<p class="hint" id="qr-ecl-note">Niveau plus élevé : QR code plus dense, mais plus tolérant aux dégâts.</p></div>
         <div class="field"><label for="qr-px">Taille de l’export PNG</label><select id="qr-px"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select></div>
@@ -108,7 +108,7 @@
       const g = cv.getContext('2d');
       g.clearRect(0, 0, cv.width, cv.height);
       cv.classList.add('is-empty');
-      info.textContent = 'Saisissez un contenu pour générer le QR code.';
+      info.textContent = 'Saisis un contenu pour générer le QR code.';
       warn('');
       return;
     }
@@ -121,7 +121,7 @@
       g.clearRect(0, 0, cv.width, cv.height);
       cv.classList.add('is-empty');
       info.textContent = '';
-      warn('Contenu trop long pour un QR code' + (S.logo ? ' avec logo' : '') + ' : essayez un niveau de correction plus bas, ou raccourcissez le texte (maximum ' + QRCore.maxBytes(S.logo ? 'H' : S.ecl) + ' octets).', 'is-error');
+      warn('Contenu trop long pour un QR code' + (S.logo ? ' avec logo' : '') + ' : essaie un niveau de correction plus bas, ou raccourcis le texte (maximum ' + QRCore.maxBytes(S.logo ? 'H' : S.ecl) + ' octets).', 'is-error');
       return;
     }
     cur = qr;
@@ -131,9 +131,9 @@
     info.textContent = `Version ${qr.version} · ${qr.size}×${qr.size} modules · correction ${qr.ecl} · ${new TextEncoder().encode(text).length} octets`;
     const fgL = QRCore.lum(S.fg), bgL = S.transparent ? 1 : QRCore.lum(S.bg);
     const ratio = S.transparent ? 21 : QRCore.contrast(S.fg, S.bg);
-    if (!S.transparent && ratio < 3) warn(`Contraste très faible (${ratio.toFixed(1)}:1) : ce QR code risque de ne pas se scanner. Visez au moins 4:1.`, 'is-warn');
-    else if (fgL > bgL) warn('Modules plus clairs que le fond : certains lecteurs ne savent pas lire un QR code inversé. Testez-le avant de l’imprimer.', 'is-warn');
-    else if (qr.size > 65) warn('QR code très dense : prévoyez une grande taille d’impression ou raccourcissez le contenu.', 'is-warn');
+    if (!S.transparent && ratio < 3) warn(`Contraste très faible (${ratio.toFixed(1)}:1) : ce QR code risque de ne pas se scanner. Vise au moins 4:1.`, 'is-warn');
+    else if (fgL > bgL) warn('Modules plus clairs que le fond : certains lecteurs ne savent pas lire un QR code inversé. Teste-le avant de l’imprimer.', 'is-warn');
+    else if (qr.size > 65) warn('QR code très dense : prévois une grande taille d’impression ou raccourcis le contenu.', 'is-warn');
     else warn('');
   }
 
@@ -173,7 +173,7 @@
         $('#qr-logo-btn', host).textContent = 'Changer de logo';
         render();
       };
-      img.onerror = () => toast('Image illisible : essayez un PNG, JPEG ou SVG.');
+      img.onerror = () => toast('Image illisible : essaie un PNG, JPEG ou SVG.');
       img.src = String(r.result);
     };
     r.onerror = () => toast('Lecture du fichier impossible.');
@@ -196,7 +196,7 @@
   $('#qr-png', host).addEventListener('click', async () => {
     if (!cur) return;
     const b = await pngBlob();
-    if (b) download(slug() + '.png', b); else toast('Export impossible : essayez une taille plus petite.');
+    if (b) download(slug() + '.png', b); else toast('Export impossible : essaie une taille plus petite.');
   });
   $('#qr-svg', host).addEventListener('click', () => {
     if (!cur) return;
@@ -208,7 +208,7 @@
       const b = await pngBlob();
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]);
       toast('Image copiée dans le presse-papiers.');
-    } catch (e) { toast('Copie de l’image impossible ici : utilisez le téléchargement.'); }
+    } catch (e) { toast('Copie de l’image impossible ici : utilise le téléchargement.'); }
   });
 
   render();

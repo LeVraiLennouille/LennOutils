@@ -6,7 +6,7 @@
   const S = { cols: 'repeat(4, 1fr)', rows: 'repeat(3, 1fr)', cg: 16, rg: 16, ji: 'stretch', ai: 'stretch', span: false, tab: 'css', items: [], next: 0, C: 4, R: 3 };
 
   mk('grille', `<div class="stage-col">
-    <div class="card gr-card"><div class="df-in-head"><h3 class="lr-h">Aperçu de la grille</h3><span class="hint">Faites glisser sur les cases vides pour créer un élément</span></div>
+    <div class="card gr-card"><div class="df-in-head"><h3 class="lr-h">Aperçu de la grille</h3><span class="hint">Fais glisser sur les cases vides pour créer un élément</span></div>
       <div class="gr-stage"><div class="gr-grid" id="gr-grid"></div></div>
     </div>
     <div class="card gr-card"><div class="df-in-head"><h3 class="lr-h">Éléments</h3><button type="button" class="btn btn-ghost" id="gr-add">Ajouter un élément</button></div><div id="gr-items" class="gr-items"></div></div>
@@ -72,7 +72,7 @@
     for (let r = 1; r <= S.R; r++) for (let c = 1; c <= S.C; c++) h += `<div class="gr-cell" data-r="${r}" data-c="${c}" style="grid-column:${c};grid-row:${r}"></div>`;
     S.items.forEach((it, i) => { h += `<div class="gr-item" data-id="${it.id}" style="grid-column:${it.c1}/${it.c2};grid-row:${it.r1}/${it.r2};--c:${color(it.id)}"><b>${esc(it.name.toUpperCase())}</b></div>`; });
     grid.innerHTML = h;
-    $('#gr-items', host).innerHTML = S.items.length ? S.items.map(it => `<div class="gr-row" data-id="${it.id}"><span class="gr-sw" style="background:${color(it.id)}"></span><input type="text" class="gr-nm" value="${esc(it.name)}" aria-label="Nom de l’élément" maxlength="24" spellcheck="false"><label>Colonnes <input type="number" data-k="c1" aria-label="Colonne de début" min="1" max="${S.C}" value="${it.c1}"> à <input type="number" data-k="c2" aria-label="Colonne de fin" min="1" max="${S.C}" value="${it.c2 - 1}"></label><label>Lignes <input type="number" data-k="r1" aria-label="Ligne de début" min="1" max="${S.R}" value="${it.r1}"> à <input type="number" data-k="r2" aria-label="Ligne de fin" min="1" max="${S.R}" value="${it.r2 - 1}"></label><button type="button" class="Ghost" data-del>Supprimer</button></div>`).join('') : '<p class="hint">Aucun élément : faites glisser sur la grille ou cliquez sur « Ajouter un élément ».</p>';
+    $('#gr-items', host).innerHTML = S.items.length ? S.items.map(it => `<div class="gr-row" data-id="${it.id}"><span class="gr-sw" style="background:${color(it.id)}"></span><input type="text" class="gr-nm" value="${esc(it.name)}" aria-label="Nom de l’élément" maxlength="24" spellcheck="false"><label>Colonnes <input type="number" data-k="c1" aria-label="Colonne de début" min="1" max="${S.C}" value="${it.c1}"> à <input type="number" data-k="c2" aria-label="Colonne de fin" min="1" max="${S.C}" value="${it.c2 - 1}"></label><label>Lignes <input type="number" data-k="r1" aria-label="Ligne de début" min="1" max="${S.R}" value="${it.r1}"> à <input type="number" data-k="r2" aria-label="Ligne de fin" min="1" max="${S.R}" value="${it.r2 - 1}"></label><button type="button" class="Ghost" data-del>Supprimer</button></div>`).join('') : '<p class="hint">Aucun élément : fais glisser sur la grille ou clique sur « Ajouter un élément ».</p>';
     code();
   }
 

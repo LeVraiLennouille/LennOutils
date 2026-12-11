@@ -140,7 +140,7 @@
     },
     reset() {
       const e = this.els;
-      e.title.value = 'Titre de votre page'; e.subtitle.value = 'Une courte description qui donne envie de cliquer'; e.site.value = 'votresite.fr';
+      e.title.value = 'Titre de ta page'; e.subtitle.value = 'Une courte description qui donne envie de cliquer'; e.site.value = 'votresite.fr';
       e.format.value = 'og'; e.color1.value = '#1f3a5f'; e.color2.value = '#2f7d6d'; e.textColor.value = '#ffffff';
       e.font.value = 'syne'; e.size.value = 100; e.sizeValue.textContent = '100%'; e.dim.value = 45; e.dimValue.textContent = '45%';
       e.accentToggle.checked = true; e.accentColor.value = '#ff6b2d'; e.logoFile.value = ''; e.bgFile.value = '';

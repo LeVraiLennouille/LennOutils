@@ -74,7 +74,7 @@
   let last = null; const pub = l => { last = l.map(toHex); }, getLast = () => last;
   const css = l => ':root {\n' + l.map((c, i) => `  --color-${i + 1}: ${toHex(c)};`).join('\n') + '\n}';
   function copy(t) {
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => Utils.toast('Copié : ' + (t.length > 36 ? t.slice(0, 36) + '…' : t)), () => Utils.toast('Copie impossible : sélectionnez le texte à la main.'));
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => Utils.toast('Copié : ' + (t.length > 36 ? t.slice(0, 36) + '…' : t)), () => Utils.toast('Copie impossible : sélectionne le texte à la main.'));
   }
   document.addEventListener('click', e => { const t = e.target.closest('[data-copy]'); if (t) copy(t.dataset.copy); });
   const sw = (c, pre = '') => { const h = toHex(c); return `<button type="button" class="sw" style="background:${h};color:${ink(c)}" data-copy="${h}" title="Copier ${h}"><span>${pre}${h.slice(1)}</span></button>`; };
@@ -89,7 +89,7 @@
   }
   const rng = (id, label, min, max, val, unit = '') => `<div class="field"><div class="field-row"><label for="${id}">${label}</label><span class="val" id="${id}-v">${val}${unit}</span></div><input type="range" id="${id}" min="${min}" max="${max}" value="${val}"></div>`;
   const bindRng = (id, unit, fn) => { const el = $('#' + id); el.addEventListener('input', () => { $('#' + id + '-v').textContent = el.value + unit; fn(+el.value); }); return el; };
-  const dz = (id, sub) => `<div class="dropzone" id="${id}-dz"><div class="dz-inner"><svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><div class="dz-title">Glissez une image ou <b>parcourez vos fichiers</b></div><div class="dz-sub">${sub}</div></div><input type="file" id="${id}-in" accept=".png,.jpg,.jpeg,.svg,.webp,.avif,.heic,.heif,image/*" aria-label="Choisir une image"></div>`;
+  const dz = (id, sub) => `<div class="dropzone" id="${id}-dz"><div class="dz-inner"><svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><div class="dz-title">Glisse une image ou <b>parcours tes fichiers</b></div><div class="dz-sub">${sub}</div></div><input type="file" id="${id}-in" accept=".png,.jpg,.jpeg,.svg,.webp,.avif,.heic,.heif,image/*" aria-label="Choisir une image"></div>`;
   const seg = (id, opts, cur) => `<div class="seg seg-block" id="${id}" role="group">${opts.map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${o[0] === cur}">${o[1]}</button>`).join('')}</div>`;
   const bindSeg = (id, fn) => { const h = $('#' + id); h.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', h).forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }); };
   const load = async (f) => { try { return await Utils.loadImage(f); } catch (e) { Utils.toast(e.message); return null; } };
@@ -106,13 +106,13 @@
   };
   const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
   const TL = [
-    ['convertisseur', 'Convertisseur', 'Convertir <em>une couleur</em>', 'Collez ou saisissez une couleur dans n’importe quel format (HEX, RGB, HSL, HSV, CMYK, OKLCH ou nom CSS) : tous les autres se mettent à jour.', 'Passez de HEX à RGB, HSL, HSV, CMYK ou OKLCH, et collez n’importe quel format.'],
+    ['convertisseur', 'Convertisseur', 'Convertir <em>une couleur</em>', 'Colle ou saisis une couleur dans n’importe quel format (HEX, RGB, HSL, HSV, CMYK, OKLCH ou nom CSS) : tous les autres se mettent à jour.', 'Passe de HEX à RGB, HSL, HSV, CMYK ou OKLCH, et colle n’importe quel format.'],
     ['contraste', 'Contraste', 'Vérifier <em>un contraste</em>', 'Ratio WCAG entre un texte et son fond, niveaux AA et AAA, avec une correction proposée du premier plan.', 'Ratio WCAG, niveaux AA et AAA, et correction proposée du premier plan.'],
-    ['melange', 'Mélangeur', 'Mélanger <em>deux couleurs</em>', 'Créez une suite de nuances entre deux couleurs, avec le choix de l’espace de mélange et du point d’équilibre.', 'Nuances intermédiaires entre deux couleurs, en sRGB, OKLab ou OKLCH.'],
-    ['roue', 'Roue et harmonies', 'Roue chromatique <em>et harmonies</em>', 'Déplacez le point sur la roue, réglez la luminosité sur l’anneau : les harmonies se calculent à partir de la teinte.', 'Analogues, complémentaires, triades, tétrades : toutes les harmonies d’une couleur.'],
-    ['daltonisme', 'Daltonisme', 'Simuler <em>le daltonisme</em>', 'Voyez vos couleurs et vos images comme les perçoivent les différents types de daltonisme (modèle de Machado, 2009).', 'Couleurs et images vues avec protanopie, deutéranopie, tritanopie ou achromatopsie.'],
+    ['melange', 'Mélangeur', 'Mélanger <em>deux couleurs</em>', 'Crée une suite de nuances entre deux couleurs, avec le choix de l’espace de mélange et du point d’équilibre.', 'Nuances intermédiaires entre deux couleurs, en sRGB, OKLab ou OKLCH.'],
+    ['roue', 'Roue et harmonies', 'Roue chromatique <em>et harmonies</em>', 'Déplace le point sur la roue, règle la luminosité sur l’anneau : les harmonies se calculent à partir de la teinte.', 'Analogues, complémentaires, triades, tétrades : toutes les harmonies d’une couleur.'],
+    ['daltonisme', 'Daltonisme', 'Simuler <em>le daltonisme</em>', 'Vois tes couleurs et tes images comme les perçoivent les différents types de daltonisme (modèle de Machado, 2009).', 'Couleurs et images vues avec protanopie, deutéranopie, tritanopie ou achromatopsie.'],
     ['graphiques', 'Graphiques', 'Couleurs <em>pour graphiques</em>', 'Palettes catégorielles, séquentielles ou divergentes à partir d’une couleur, avec aperçu et écart minimal entre nuances.', 'Palettes de données avec aperçu et contrôle des confusions pour les daltoniens.'],
-    ['extracteur', 'Extracteur de palette', 'Extraire <em>une palette</em>', 'Récupérez les couleurs dominantes d’une image, ou les couleurs réellement déclarées dans un fichier SVG.', 'Couleurs dominantes d’une image, ou couleurs déclarées d’un SVG.']
+    ['extracteur', 'Extracteur de palette', 'Extraire <em>une palette</em>', 'Récupère les couleurs dominantes d’une image, ou les couleurs réellement déclarées dans un fichier SVG.', 'Couleurs dominantes d’une image, ou couleurs déclarées d’un SVG.']
   ];
   const mk = (k, body) => { const t = TL.find(x => x[0] === k); $('#view-' + k).innerHTML = `<section class="tool-panel" aria-labelledby="h-${k}"><div class="PageHead"><span class="Eyebrow">${t[1]}</span><h1 class="MainTitle" id="h-${k}">${t[2]}</h1><p class="MainDesc">${t[3]}</p></div><div class="panel-body">${body}</div></section>`; };
 

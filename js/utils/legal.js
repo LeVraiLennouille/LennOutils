@@ -5,10 +5,10 @@
   const OPTS = [['contact', 'Formulaire de contact ou e‑mail', true], ['news', 'Newsletter', false], ['stats', 'Mesure d’audience', false], ['pay', 'Paiement en ligne', false], ['embeds', 'Contenus tiers (vidéos, cartes, réseaux)', false]];
 
   mk('legal', `<div class="stage-col">
-    <div class="card lg-warn" role="note"><strong>Modèle à faire valider.</strong> Ce texte est généré d’après vos informations et ne remplace pas l’avis d’un juriste. Vérifiez chaque rubrique, en particulier les durées de conservation, les outils tiers et les cookies réellement déposés par votre site.</div>
+    <div class="card lg-warn" role="note"><strong>Modèle à faire valider.</strong> Ce texte est généré d’après tes informations et ne remplace pas l’avis d’un juriste. Vérifie chaque rubrique, en particulier les durées de conservation, les outils tiers et les cookies réellement déposés par ton site.</div>
     <div class="card"><div class="df-in-head"><h3 class="lr-h">Document</h3></div><div class="lg-doc" id="lg-doc"></div></div></div>
     <div class="controls-col"><div class="card control-card"><h3>Document</h3>${seg('lg-type', [['ml', 'Mentions légales'], ['pc', 'Confidentialité']], 'ml')}${seg('lg-st', [['indiv', 'Indépendant'], ['soc', 'Société'], ['asso', 'Association']], 'indiv')}</div>
-    <div class="card control-card"><h3>Votre structure</h3>${FIELDS.map(f => `<div class="field"><label for="lg-${f[0]}">${f[1]}</label><input type="text" id="lg-${f[0]}" autocomplete="off" spellcheck="false"></div>`).join('')}</div>
+    <div class="card control-card"><h3>Ta structure</h3>${FIELDS.map(f => `<div class="field"><label for="lg-${f[0]}">${f[1]}</label><input type="text" id="lg-${f[0]}" autocomplete="off" spellcheck="false"></div>`).join('')}</div>
     <div class="card control-card" id="lg-opts"><h3>Données traitées</h3>${OPTS.map(o => tog('lg-o-' + o[0], o[1], o[2])).join('')}</div>
     <div class="card control-card"><h3>Copier</h3><div class="df-btns"><button type="button" class="btn btn-ghost btn-block" id="lg-ch">HTML</button><button type="button" class="btn btn-ghost btn-block" id="lg-cm">Markdown</button></div></div></div>`);
 
@@ -37,8 +37,8 @@
   }
   function privacy() {
     const data = [], fin = [], dur = [];
-    if (o('contact')) { data.push('identité et coordonnées, contenu de votre message'); fin.push('répondre à vos demandes (intérêt légitime ou mesures précontractuelles)'); dur.push('messages : 3 ans au plus après le dernier échange'); }
-    if (o('news')) { data.push('adresse e‑mail, date d’inscription'); fin.push('envoi de la newsletter (consentement, retirable à tout moment par le lien de désinscription)'); dur.push('newsletter : jusqu’à votre désinscription'); }
+    if (o('contact')) { data.push('identité et coordonnées, contenu de ton message'); fin.push('répondre à tes demandes (intérêt légitime ou mesures précontractuelles)'); dur.push('messages : 3 ans au plus après le dernier échange'); }
+    if (o('news')) { data.push('adresse e‑mail, date d’inscription'); fin.push('envoi de la newsletter (consentement, retirable à tout moment par le lien de désinscription)'); dur.push('newsletter : jusqu’à ta désinscription'); }
     if (o('stats')) { data.push('données de navigation (pages vues, appareil, origine de la visite)'); fin.push('mesure d’audience et amélioration du site'); dur.push('mesure d’audience : 13 mois maximum pour les traceurs, 25 mois pour les statistiques'); }
     if (o('pay')) { data.push('données de facturation et de transaction'); fin.push('exécution de la commande et obligations comptables (contrat, obligation légale)'); dur.push('pièces comptables : 10 ans'); }
     if (!data.length) { data.push('aucune donnée n’est collectée volontairement par le site en dehors des journaux techniques de l’hébergeur'); fin.push('sécurité et bon fonctionnement du site (intérêt légitime)'); dur.push('journaux techniques : selon la politique de l’hébergeur'); }
@@ -47,12 +47,12 @@
     return [
       { h: 'Responsable du traitement', p: [`Le responsable du traitement est ${editor()} Contact : ${v('email')}.`] },
       { h: 'Données collectées', p: ['Sont susceptibles d’être collectées : ' + data.join(' ; ') + '.'] },
-      { h: 'Finalités et bases légales', p: ['Vos données sont utilisées pour : ' + fin.join(' ; ') + '.'] },
+      { h: 'Finalités et bases légales', p: ['Tes données sont utilisées pour : ' + fin.join(' ; ') + '.'] },
       { h: 'Durées de conservation', p: [dur.join(' ; ') + '.'] },
-      { h: 'Destinataires', p: ['Vos données ne sont ni vendues ni cédées. Elles peuvent être traitées par des prestataires agissant pour notre compte : ' + dest.join(', ') + '.', 'Si l’un de ces prestataires est situé hors de l’Union européenne, le transfert est encadré par des garanties appropriées (décision d’adéquation ou clauses contractuelles types).'] },
-      { h: 'Cookies et traceurs', p: [o('stats') || o('embeds') ? 'Le site peut déposer des traceurs liés à la mesure d’audience ou aux contenus tiers intégrés. Hors traceurs strictement nécessaires, ils ne sont déposés qu’avec votre consentement, que vous pouvez retirer à tout moment, et leur durée de vie n’excède pas 13 mois.' : 'Le site ne dépose pas de cookies soumis à consentement.'] },
-      { h: 'Vos droits', p: [`Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité, ainsi que du droit de définir des directives sur le sort de vos données après votre décès. Pour les exercer, écrivez à ${v('email')}.`, 'Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).'] },
-      { h: 'Sécurité', p: ['Des mesures techniques et organisationnelles raisonnables sont mises en œuvre pour protéger vos données (connexion chiffrée, accès restreints).'] },
+      { h: 'Destinataires', p: ['Tes données ne sont ni vendues ni cédées. Elles peuvent être traitées par des prestataires agissant pour notre compte : ' + dest.join(', ') + '.', 'Si l’un de ces prestataires est situé hors de l’Union européenne, le transfert est encadré par des garanties appropriées (décision d’adéquation ou clauses contractuelles types).'] },
+      { h: 'Cookies et traceurs', p: [o('stats') || o('embeds') ? 'Le site peut déposer des traceurs liés à la mesure d’audience ou aux contenus tiers intégrés. Hors traceurs strictement nécessaires, ils ne sont déposés qu’avec ton consentement, que tu peux retirer à tout moment, et leur durée de vie n’excède pas 13 mois.' : 'Le site ne dépose pas de cookies soumis à consentement.'] },
+      { h: 'Tes droits', p: [`Conformément au RGPD et à la loi Informatique et Libertés, tu disposes d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité, ainsi que du droit de définir des directives sur le sort de tes données après ton décès. Pour les exercer, écris à ${v('email')}.`, 'Tu peux aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).'] },
+      { h: 'Sécurité', p: ['Des mesures techniques et organisationnelles raisonnables sont mises en œuvre pour protéger tes données (connexion chiffrée, accès restreints).'] },
       { h: 'Mise à jour', p: ['Cette politique peut évoluer. Dernière mise à jour : ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.'] }
     ];
   }
