@@ -37,4 +37,25 @@
   window.addEventListener('popstate', function () { if (location.hash) return; apply(R[location.pathname] || ''); });
   window.addEventListener('hashchange', function () { setTimeout(settle, 0); });
   document.addEventListener('DOMContentLoaded', function () { relink(); settle(); });
+
+  // Fil d'Ariane visible : Laboratoire › catégorie › outil (données fournies par le build)
+  var C = window.__CRUMBS;
+  function crumbs() {
+    var old = document.querySelector('.Crumbs'); if (old) old.remove();
+    if (!C) return;
+    var view = document.querySelector('main[data-view]:not([hidden])'); if (!view) return;
+    var head = view.querySelector('.PageHead'); if (!head) return;
+    var k = view.getAttribute('data-view'), isTool = k !== 'accueil' && C.t[k];
+    var nav = document.createElement('nav'); nav.className = 'Crumbs'; nav.setAttribute('aria-label', 'Fil d\u2019Ariane');
+    var ol = document.createElement('ol');
+    var li = function (inner) { var l = document.createElement('li'); if (typeof inner === 'string') l.textContent = inner; else l.appendChild(inner); ol.appendChild(l); return l; };
+    var link = function (txt, href, route) { var a = document.createElement('a'); a.href = href; a.textContent = txt; if (route) a.setAttribute('data-route', route); return a; };
+    li(link('Laboratoire', '/'));
+    if (isTool) { li(link(C.c, C.f, 'accueil')); li(C.t[k]).setAttribute('aria-current', 'page'); }
+    else li(C.c).setAttribute('aria-current', 'page');
+    nav.appendChild(ol); head.parentNode.insertBefore(nav, head);
+  }
+  var later = function () { setTimeout(crumbs, 0); setTimeout(crumbs, 200); };
+  window.addEventListener('hashchange', later); window.addEventListener('popstate', later); window.addEventListener('load', later);
+  document.addEventListener('DOMContentLoaded', later);
 })();

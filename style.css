@@ -1122,3 +1122,10 @@ textarea.text-input{min-height:110px}
 .SiteFoot nav{display:flex;flex-wrap:wrap;gap:var(--space-sm) calc(var(--space-md) + var(--space-xs))}
 .SiteFoot a{color:var(--Mu);font-weight:600;text-decoration:none}
 .SiteFoot a:hover{color:var(--Tx);text-decoration:underline;text-underline-offset:3px}
+
+/* Fil d'Ariane */
+.Crumbs{margin:0 0 calc(var(--space-sm) + var(--space-xs));font-size:var(--font-size-body-sm)}
+.Crumbs ol{display:flex;flex-wrap:wrap;gap:.25rem .5rem;list-style:none;margin:0;padding:0;color:var(--Mu)}
+.Crumbs li+li::before{content:"\203A";margin-inline-end:.5rem;opacity:.6}
+.Crumbs a{color:var(--Link);text-decoration:none}
+.Crumbs a:hover,.Crumbs a:focus-visible{text-decoration:underline}
